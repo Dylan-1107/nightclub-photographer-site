@@ -1,508 +1,178 @@
-const qs = (sel, root = document) => root.querySelector(sel);
+const viewer = document.querySelector('#viewer');
+const stage = document.querySelector('#viewerStage');
+const count = document.querySelector('#viewerCount');
+const viewerStatus = document.querySelector('#viewerStatus');
+const closeButton = document.querySelector('#closeViewer');
+const PHOTO_SELECTION = [1, 7, 12, 13, 21, 23];
+const WECHAT = 'OuO1511';
+let collection = { photo: [], video: [] };
+let currentKind = null;
+let currentIndex = 0;
+let returnFocus = null;
+let touchOrigin = null;
 
-const videoGrid = qs('#videoGrid');
-const photoGrid = qs('#photoGrid');
-const lightbox = qs('#lightbox');
-const lightboxVideo = qs('#lightboxVideo');
-const lightboxTitle = qs('#lightboxTitle');
-const lightboxInfo = qs('#lightboxInfo');
-const lightboxMeta = lightbox ? qs('.lightbox-meta', lightbox) : null;
-const lightboxInner = lightbox ? qs('.lightbox-inner', lightbox) : null;
-const lightboxBackdrop = qs('#lightboxBackdrop');
-const closeLightbox = qs('#closeLightbox');
-const backToTop = qs('#backToTop');
-
-let photos = [];
-let videos = [];
-let currentPhotoIndex = -1;
-let currentVideoIndex = -1;
-let touchStartX = 0;
-let touchStartY = 0;
-let touchEndX = 0;
-let touchEndY = 0;
-let isSwipingPhoto = false;
-let activeMediaKind = null;
-
-const networkInfo = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-const shouldAutoplayVideo = !(networkInfo?.saveData || /(^|-)2g|3g/.test(networkInfo?.effectiveType || ''));
-
-const lightboxImage = document.createElement('img');
-lightboxImage.id = 'lightboxImage';
-lightboxImage.className = 'lightbox-image hidden';
-lightboxImage.alt = '';
-
-const lightboxImageNext = document.createElement('img');
-lightboxImageNext.id = 'lightboxImageNext';
-lightboxImageNext.className = 'lightbox-image lightbox-image-next hidden';
-lightboxImageNext.alt = '';
-
-if (lightboxVideo) {
-  lightboxVideo.insertAdjacentElement('afterend', lightboxImage);
-  lightboxImage.insertAdjacentElement('afterend', lightboxImageNext);
+// 旧视频登记只补充元数据，播放文件和排序以 portfolio.json 为准。
+function mergeVideoMetadata(portfolio, metadata) {
+  const registered = new Map(metadata.map(item => [item.title, item]));
+  return portfolio.map(item => item.kind === 'video' ? { ...registered.get(item.title), ...item } : item);
 }
 
-const prevBtn = document.createElement('button');
-prevBtn.className = 'lightbox-nav lightbox-prev hidden';
-prevBtn.setAttribute('aria-label', '上一张');
-prevBtn.textContent = '‹';
-if (lightboxInner) lightboxInner.appendChild(prevBtn);
-
-const nextBtn = document.createElement('button');
-nextBtn.className = 'lightbox-nav lightbox-next hidden';
-nextBtn.setAttribute('aria-label', '下一张');
-nextBtn.textContent = '›';
-if (lightboxInner) lightboxInner.appendChild(nextBtn);
-
-function setBodyScrollLock(locked) {
-  if (locked) document.body.style.overflow = 'hidden';
-  else document.body.style.overflow = '';
+function imageVariant(asset, width) {
+  return asset.variants.find(variant => variant.width >= width) || asset.variants.at(-1);
 }
 
-function formatDuration(sec = 0) {
-  const m = Math.floor(sec / 60);
-  const s = String(sec % 60).padStart(2, '0');
-  return m > 0 ? `${m}:${s}` : `${sec}s`;
-}
-
-function showEmptyState(target, message) {
-  if (!target) return;
-  const box = document.createElement('div');
-  box.className = 'empty-state';
-  box.textContent = message;
-  target.appendChild(box);
-}
-
-function updateLightboxBackdrop(src) {
-  if (!lightboxBackdrop) return;
-  lightboxBackdrop.style.backgroundImage = src ? `url("${src}")` : 'none';
-}
-
-function showPhoto(item, index) {
-  if (!lightbox || !lightboxVideo || !lightboxMeta) return;
-
-  activeMediaKind = 'photo';
-  currentPhotoIndex = index;
-  currentVideoIndex = -1;
-  lightbox.classList.remove('hidden');
-  setBodyScrollLock(true);
-
-  if (lightboxTitle) lightboxTitle.textContent = '';
-  if (lightboxInfo) {
-    lightboxInfo.textContent = '';
-  }
-  lightboxMeta.style.display = 'none';
-
-  lightboxVideo.pause();
-  lightboxVideo.removeAttribute('src');
-  lightboxVideo.removeAttribute('controls');
-  lightboxVideo.classList.add('hidden');
-  lightboxVideo.style.display = 'none';
-  lightboxVideo.load();
-
-  lightboxImage.src = item.file;
-  lightboxImage.alt = item.title || '';
-  lightboxImage.classList.remove('hidden');
-  lightboxImage.style.transform = 'translateX(0) scale(1)';
-  lightboxImage.style.opacity = '1';
-  lightboxImageNext.classList.add('hidden');
-  lightboxImageNext.style.transform = 'translateX(26%) scale(.985)';
-  lightboxImageNext.style.opacity = '0';
-  updateLightboxBackdrop(item.file || item.poster);
-  prevBtn.classList.remove('hidden');
-  nextBtn.classList.remove('hidden');
-}
-
-function showVideo(item, index = -1) {
-  if (!lightbox || !lightboxVideo || !lightboxMeta) return;
-
-  activeMediaKind = 'video';
-  currentVideoIndex = index;
-  currentPhotoIndex = -1;
-  lightbox.classList.remove('hidden');
-  setBodyScrollLock(true);
-
-  if (lightboxTitle) lightboxTitle.textContent = '';
-  if (lightboxInfo) {
-    lightboxInfo.textContent = '';
-  }
-  lightboxMeta.style.display = 'none';
-
-  lightboxImage.classList.add('hidden');
-  lightboxImage.removeAttribute('src');
-  lightboxImageNext.classList.add('hidden');
-  lightboxImageNext.removeAttribute('src');
-  prevBtn.classList.remove('hidden');
-  nextBtn.classList.remove('hidden');
-
-  lightboxVideo.style.display = 'block';
-  lightboxVideo.classList.remove('hidden');
-  lightboxVideo.setAttribute('controls', 'controls');
-  lightboxVideo.setAttribute('controlsList', 'nodownload noplaybackrate');
-  lightboxVideo.disablePictureInPicture = true;
-  lightboxVideo.preload = shouldAutoplayVideo ? 'auto' : 'metadata';
-  lightboxVideo.src = item.remoteUrl || item.file;
-  lightboxVideo.poster = item.poster;
-  updateLightboxBackdrop(item.poster || item.file);
-
-  if (shouldAutoplayVideo) {
-    lightboxVideo.play().catch(() => {});
-  }
-}
-
-
-function syncActivePhotoFromNext(nextItem, nextIndex) {
-  lightboxImage.src = nextItem.file;
-  lightboxImage.alt = nextItem.title || '';
-  updateLightboxBackdrop(nextItem.file || nextItem.poster);
-  currentPhotoIndex = nextIndex;
-}
-
-function animatePhotoSwap(step) {
-  if (!lightboxImage || !lightboxImageNext || currentPhotoIndex < 0 || isSwipingPhoto) return;
-  isSwipingPhoto = true;
-
-  const nextIndex = (currentPhotoIndex + step + photos.length) % photos.length;
-  const nextItem = photos[nextIndex];
-  const dir = step > 0 ? -1 : 1;
-
-  lightboxImageNext.src = nextItem.file;
-  lightboxImageNext.alt = nextItem.title || '';
-  lightboxImageNext.classList.remove('hidden');
-  lightboxImageNext.style.transition = 'transform 260ms ease, opacity 260ms ease';
-  lightboxImage.style.transition = 'transform 260ms ease, opacity 260ms ease';
-
-  lightboxImage.style.transform = `translateX(${dir * -100}%) scale(.985)`;
-  lightboxImage.style.opacity = '0.22';
-  lightboxImageNext.style.transform = 'translateX(0) scale(1)';
-  lightboxImageNext.style.opacity = '1';
-
-  window.setTimeout(() => {
-    syncActivePhotoFromNext(nextItem, nextIndex);
-    lightboxImage.style.transition = 'none';
-    lightboxImage.style.transform = 'translateX(0) scale(1)';
-    lightboxImage.style.opacity = '1';
-    lightboxImageNext.classList.add('hidden');
-    lightboxImageNext.style.transition = 'none';
-    lightboxImageNext.style.transform = `translateX(${dir * 26}%) scale(.985)`;
-    lightboxImageNext.style.opacity = '0';
-    isSwipingPhoto = false;
-  }, 270);
-}
-
-function showAdjacentPhoto(step) {
-  if (!photos.length || currentPhotoIndex < 0) return;
-  animatePhotoSwap(step);
-}
-
-function showAdjacentVideo(step) {
-  if (!videos.length || currentVideoIndex < 0) return;
-  const nextIndex = (currentVideoIndex + step + videos.length) % videos.length;
-  const nextItem = videos[nextIndex];
-  showVideo(nextItem, nextIndex);
-}
-
-function showAdjacentMedia(step) {
-  if (activeMediaKind === 'photo') showAdjacentPhoto(step);
-  if (activeMediaKind === 'video') showAdjacentVideo(step);
-}
-
-function closeViewer() {
-  if (!lightbox || !lightboxVideo || !lightboxMeta) return;
-
-  lightboxVideo.pause();
-  lightboxVideo.removeAttribute('src');
-  lightboxVideo.removeAttribute('poster');
-  lightboxVideo.setAttribute('controls', 'controls');
-  lightboxVideo.style.display = 'block';
-  lightboxVideo.classList.remove('hidden');
-  lightboxVideo.load();
-
-  lightboxImage.classList.add('hidden');
-  lightboxImage.removeAttribute('src');
-  lightboxImage.alt = '';
-
-  if (lightboxTitle) lightboxTitle.textContent = '';
-  if (lightboxInfo) lightboxInfo.textContent = '';
-  lightboxMeta.style.display = 'block';
-
-  prevBtn.classList.add('hidden');
-  nextBtn.classList.add('hidden');
-  currentPhotoIndex = -1;
-  currentVideoIndex = -1;
-  activeMediaKind = null;
-  updateLightboxBackdrop('');
-
-  lightbox.classList.add('hidden');
-  setBodyScrollLock(false);
-}
-
-function createCard(item, index = -1) {
-  const card = document.createElement('article');
-  card.className = `card ${item.kind} ${item.orientation}`;
-
-  const poster = item.poster || item.file;
-
-  const typeLabel = item.kind === 'photo'
-    ? (item.orientation === 'vertical' ? '竖版照片' : '横版照片')
-    : (item.orientation === 'vertical' ? '竖版视频' : '横版视频');
-
-  const actionLabel = item.kind === 'photo' ? '查看大图' : '播放作品';
-  const actionIcon = item.kind === 'photo' ? '⌕' : '▶';
-  const durationPill = item.kind === 'video' ? `<span class="pill">${formatDuration(item.durationSec)}</span>` : '';
-
-  card.innerHTML = `
-    <div class="card-media" role="button" tabindex="0">
-      <img src="${poster}" alt="${item.title || ''}" loading="lazy" decoding="async" />
-      <span class="play-badge">${actionIcon} ${actionLabel}</span>
-    </div>
-    ${item.kind === 'photo' ? '' : `
-      <div class="card-body">
-        <div class="meta-row">
-          <span class="pill">${item.width}×${item.height}</span>
-          ${durationPill}
-          <span class="pill">${item.sizeMB} MB</span>
-          <span class="pill">${typeLabel}</span>
-        </div>
-      </div>
-    `}
-  `;
-
-  const media = qs('.card-media', card);
-  const open = () => {
-    if (item.kind === 'photo') showPhoto(item, index);
-    else showVideo(item, index);
-  };
-
-  if (media) {
-    media.addEventListener('click', open, { passive: true });
-    media.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        open();
-      }
-    });
-  }
-  return card;
-}
-
-function initAnchors() {
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      const id = link.getAttribute('href');
-      if (!id || id === '#') return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      history.replaceState(null, '', id);
-    });
-  });
-}
-
-function updateBackToTopVisibility() {
-  if (!backToTop) return;
-  const y = window.scrollY || document.documentElement.scrollTop;
-  const show = y > 320;
-  backToTop.style.opacity = show ? '1' : '0';
-  backToTop.style.pointerEvents = show ? 'auto' : 'none';
-  backToTop.style.transform = show ? 'translateY(0)' : 'translateY(8px)';
-}
-
-function initBackToTop() {
-  if (!backToTop) return;
-  updateBackToTopVisibility();
-  backToTop.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-  let backToTopTicking = false;
-window.addEventListener('scroll', () => {
-  if (backToTopTicking) return;
-  backToTopTicking = true;
-  window.requestAnimationFrame(() => {
-    updateBackToTopVisibility();
-    backToTopTicking = false;
-  });
-}, { passive: true });
-}
-
-function initLightboxEvents() {
-  if (!lightbox) return;
-
-  const handleSwipeStart = (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (activeMediaKind === 'photo' && isSwipingPhoto) return;
-    touchStartX = e.changedTouches[0].clientX;
-    touchStartY = e.changedTouches[0].clientY;
-    touchEndX = touchStartX;
-    touchEndY = touchStartY;
-    if (activeMediaKind === 'photo') {
-      lightboxImage.style.transition = 'none';
-      lightboxImageNext.style.transition = 'none';
-    }
-  };
-
-  const handlePhotoSwipeMove = (e) => {
-    if (currentPhotoIndex < 0 || isSwipingPhoto) return;
-    const currentX = e.changedTouches[0].clientX;
-    touchEndX = currentX;
-    touchEndY = e.changedTouches[0].clientY;
-    const deltaX = currentX - touchStartX;
-    const deltaY = touchEndY - touchStartY;
-    if (Math.abs(deltaY) > Math.abs(deltaX)) return;
-
-    const limited = Math.max(-140, Math.min(140, deltaX));
-    const direction = limited < 0 ? 1 : -1;
-    const previewIndex = (currentPhotoIndex + direction + photos.length) % photos.length;
-    const previewItem = photos[previewIndex];
-
-    lightboxImageNext.src = previewItem.file;
-    lightboxImageNext.alt = previewItem.title || '';
-    lightboxImageNext.classList.remove('hidden');
-
-    lightboxImage.style.transform = `translateX(${limited}px) scale(.992)`;
-    lightboxImage.style.opacity = `${Math.max(0.7, 1 - Math.abs(limited) / 220)}`;
-
-    const nextOffset = direction > 0 ? limited + window.innerWidth * 0.82 : limited - window.innerWidth * 0.82;
-    lightboxImageNext.style.transform = `translateX(${nextOffset}px) scale(.992)`;
-    lightboxImageNext.style.opacity = `${Math.min(1, Math.max(0.22, Math.abs(limited) / 120))}`;
-  };
-
-  const resetPhotoSwipePreview = (deltaX = 0) => {
-    lightboxImage.style.transition = 'transform 220ms ease, opacity 220ms ease';
-    lightboxImageNext.style.transition = 'transform 220ms ease, opacity 220ms ease';
-    lightboxImage.style.transform = 'translateX(0) scale(1)';
-    lightboxImage.style.opacity = '1';
-    lightboxImageNext.style.opacity = '0';
-    lightboxImageNext.style.transform = `translateX(${deltaX < 0 ? '26%' : '-26%'}) scale(.985)`;
-    window.setTimeout(() => {
-      lightboxImage.style.transition = '';
-      lightboxImageNext.style.transition = '';
-      lightboxImageNext.classList.add('hidden');
-    }, 220);
-  };
-
-  const handleSwipeEnd = (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    touchEndX = e.changedTouches[0].clientX;
-    touchEndY = e.changedTouches[0].clientY;
-
-    const deltaX = touchEndX - touchStartX;
-    const deltaY = touchEndY - touchStartY;
-    const absX = Math.abs(deltaX);
-    const absY = Math.abs(deltaY);
-
-    if (activeMediaKind === 'photo' && currentPhotoIndex >= 0 && absX < 55 && absY < 55) {
-      resetPhotoSwipePreview(deltaX);
-      return;
-    }
-
-    if (absX < 55 && absY < 55) return;
-
-    if (absX >= absY) {
-      if (deltaX < 0) showAdjacentMedia(1);
-      else showAdjacentMedia(-1);
-      return;
-    }
-
-    if (activeMediaKind === 'photo' && currentPhotoIndex >= 0) resetPhotoSwipePreview(deltaX);
-    if (deltaY < 0) showAdjacentMedia(1);
-    else showAdjacentMedia(-1);
-  };
-
-  const goPrev = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    showAdjacentMedia(-1);
-  };
-
-  const goNext = (e) => {
-    e.preventDefault();
-    e.stopPropagation();
-    showAdjacentMedia(1);
-  };
-
-  prevBtn.addEventListener('click', goPrev);
-  nextBtn.addEventListener('click', goNext);
-  prevBtn.addEventListener('touchend', goPrev, { passive: false });
-  nextBtn.addEventListener('touchend', goNext, { passive: false });
-
-  lightboxImage.addEventListener('touchstart', handleSwipeStart, { passive: true });
-  lightboxImage.addEventListener('touchmove', handlePhotoSwipeMove, { passive: true });
-  lightboxImage.addEventListener('touchend', handleSwipeEnd, { passive: true });
-  lightboxVideo.addEventListener('touchstart', handleSwipeStart, { passive: true });
-  lightboxVideo.addEventListener('touchend', handleSwipeEnd, { passive: true });
-  lightboxInner.addEventListener('touchstart', handleSwipeStart, { passive: true });
-  lightboxInner.addEventListener('touchend', handleSwipeEnd, { passive: true });
-
-  if (closeLightbox) closeLightbox.addEventListener('click', closeViewer);
-
-  lightbox.addEventListener('click', (e) => {
-    if (e.target === lightbox) closeViewer();
-  }, { passive: true });
-
-  document.addEventListener('keydown', (e) => {
-    if (lightbox.classList.contains('hidden')) return;
-    if (e.key === 'Escape') closeViewer();
-    if (e.key === 'ArrowLeft') showAdjacentMedia(-1);
-    if (e.key === 'ArrowRight') showAdjacentMedia(1);
-    if (e.key === 'ArrowUp') showAdjacentMedia(1);
-    if (e.key === 'ArrowDown') showAdjacentMedia(-1);
+function updateGallery(kind, indices) {
+  const links = document.querySelectorAll(`#${kind}Grid > a`);
+  links.forEach((link, position) => {
+    const index = indices[position];
+    const item = collection[kind][index];
+    if (!item) return;
+    const image = link.querySelector('img');
+    const variant = imageVariant(item.web, kind === 'photo' ? 400 : 800);
+    link.dataset.viewIndex = String(index);
+    link.href = kind === 'photo' ? imageVariant(item.web, 1280).file : item.file;
+    link.setAttribute('aria-label', `${kind === 'photo' ? '查看照片' : '播放视频'} ${index + 1}`);
+    image.src = variant.file;
+    image.srcset = item.web.variants.map(version => `${version.file} ${version.width}w`).join(', ');
+    image.sizes = kind === 'photo' ? '(min-width: 640px) 30vw, calc(100vw - 48px)' : '(min-width: 640px) 44vw, calc(100vw - 48px)';
+    image.width = variant.width;
+    image.height = variant.height;
   });
 }
 
 async function loadPortfolio() {
-  if (!videoGrid || !photoGrid) return;
-
-  try {
-    const [res, mapRes] = await Promise.all([
-      fetch('portfolio.json'),
-      fetch('video-host.json').catch(() => null)
-    ]);
-
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const items = await res.json();
-
-    let hostMap = {};
-    if (mapRes && mapRes.ok) {
-      try { hostMap = await mapRes.json(); } catch { hostMap = {}; }
-    }
-
-    if (!Array.isArray(items) || !items.length) {
-      showEmptyState(videoGrid, '暂无视频作品');
-      showEmptyState(photoGrid, '暂无照片作品');
-      return;
-    }
-
-    const normalized = items.map((i) => {
-      if (i.kind !== 'video') return i;
-      const key = i.file || '';
-      return {
-        ...i,
-        remoteUrl: hostMap[key] || hostMap[i.title] || i.remoteUrl || i.file
-      };
-    });
-
-    videos = normalized.filter((i) => i.kind === 'video');
-    photos = normalized.filter((i) => i.kind === 'photo');
-
-    if (videos.length) videos.forEach((item, index) => videoGrid.appendChild(createCard(item, index)));
-    else showEmptyState(videoGrid, '暂无视频作品');
-
-    if (photos.length) photos.forEach((item, index) => photoGrid.appendChild(createCard(item, index)));
-    else showEmptyState(photoGrid, '暂无照片作品');
-  } catch (err) {
-    console.error('Failed to load portfolio.json:', err);
-    showEmptyState(videoGrid, '作品加载失败，请稍后刷新重试');
-    showEmptyState(photoGrid, '作品加载失败，请稍后刷新重试');
+  const [portfolioResponse, metadataResponse, webResponse] = await Promise.all([
+    fetch('portfolio.json'), fetch('videos.json'), fetch('media-web.json')
+  ]);
+  if (!portfolioResponse.ok || !metadataResponse.ok || !webResponse.ok) throw new Error('作品登记读取失败');
+  const [portfolio, metadata, web] = await Promise.all([portfolioResponse.json(), metadataResponse.json(), webResponse.json()]);
+  const items = mergeVideoMetadata(portfolio, Array.isArray(metadata) ? metadata : metadata.videos || []);
+  for (const item of items) {
+    const asset = web.assets[item.kind === 'photo' ? item.file : item.poster];
+    if (!asset?.variants?.length) throw new Error(`缺少网页副本：${item.file}`);
+    collection[item.kind].push({ ...item, web: asset });
   }
+  document.querySelector('[data-portfolio-count]').textContent = `${collection.photo.length} 张照片、${collection.video.length} 条视频，均为本人作品。`;
+  updateGallery('photo', PHOTO_SELECTION);
+  updateGallery('video', [0, 1, 2, 3]);
+  document.documentElement.dataset.portfolioReady = 'true';
+  return collection;
 }
 
-document.addEventListener('contextmenu', (e) => {
-  const media = e.target.closest('video, img');
-  if (media) e.preventDefault();
-});
+function stopMedia() {
+  const video = stage.querySelector('video');
+  if (video) {
+    video.pause();
+    video.removeAttribute('src');
+    video.load();
+  }
+  stage.replaceChildren();
+}
 
-initAnchors();
-initBackToTop();
-initLightboxEvents();
-loadPortfolio();
+function renderMedia() {
+  stopMedia();
+  viewerStatus.textContent = '';
+  const item = collection[currentKind][currentIndex];
+  count.textContent = `${currentKind === 'photo' ? '照片作品' : '视频作品'} ${currentIndex + 1} / ${collection[currentKind].length}`;
+  const media = document.createElement(currentKind === 'photo' ? 'img' : 'video');
+  const failed = () => {
+    if (!media.isConnected) return;
+    viewerStatus.textContent = '作品加载失败，请重试。';
+    const retry = document.createElement('button');
+    retry.type = 'button';
+    retry.className = 'btn btn--secondary viewer__retry';
+    retry.textContent = '重新加载作品';
+    retry.addEventListener('click', renderMedia, { once: true });
+    stage.replaceChildren(retry);
+  };
+  media.addEventListener('error', failed, { once: true });
+  if (currentKind === 'photo') {
+    media.alt = `梁昌茂现场摄影作品，第 ${currentIndex + 1} 张`;
+    media.src = imageVariant(item.web, 1280).file;
+  } else {
+    media.controls = true;
+    media.playsInline = true;
+    media.preload = 'metadata';
+    media.setAttribute('aria-label', '现场视频作品');
+    media.poster = imageVariant(item.web, 800).file;
+    media.src = item.file;
+  }
+  stage.append(media);
+  // 点击后才加载视频；省流量时等用户按播放，不提前请求视频。
+  if (currentKind === 'video' && !navigator.connection?.saveData) media.play().catch(() => {});
+}
+
+function openViewer(kind, index, trigger) {
+  if (!collection[kind]?.[index]) return false;
+  currentKind = kind;
+  currentIndex = index;
+  returnFocus = trigger;
+  if (!viewer.open) viewer.showModal();
+  renderMedia();
+  closeButton.focus({ preventScroll: true });
+  return true;
+}
+
+function showAdjacentMedia(step) {
+  const items = collection[currentKind];
+  if (!viewer.open || !items?.length) return;
+  currentIndex = (currentIndex + step + items.length) % items.length;
+  renderMedia();
+}
+
+function closeViewer() { viewer.close(); }
+
+document.querySelectorAll('[data-view-kind]').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // 数据暂时不可用时保留媒体链接本身的访问能力。
+    if (openViewer(link.dataset.viewKind, Number(link.dataset.viewIndex), link)) event.preventDefault();
+  });
+});
+closeButton.addEventListener('click', closeViewer);
+document.querySelector('#previousMedia').addEventListener('click', () => showAdjacentMedia(-1));
+document.querySelector('#nextMedia').addEventListener('click', () => showAdjacentMedia(1));
+viewer.addEventListener('close', () => {
+  stopMedia();
+  currentKind = null;
+  returnFocus?.focus({ preventScroll: true });
+});
+viewer.addEventListener('keydown', event => {
+  // 让视频自己的进度、音量方向键保持原生行为。
+  if (event.target.matches('video')) return;
+  const step = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
+  if (step) { event.preventDefault(); showAdjacentMedia(step); }
+});
+stage.addEventListener('touchstart', event => {
+  if (event.target.matches('video, button')) return;
+  touchOrigin = { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY };
+}, { passive: true });
+stage.addEventListener('touchend', event => {
+  if (!touchOrigin) return;
+  const dx = event.changedTouches[0].clientX - touchOrigin.x;
+  const dy = event.changedTouches[0].clientY - touchOrigin.y;
+  touchOrigin = null;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < 55) return;
+  showAdjacentMedia((Math.abs(dx) >= Math.abs(dy) ? dx : dy) < 0 ? 1 : -1);
+}, { passive: true });
+stage.addEventListener('touchcancel', () => { touchOrigin = null; });
+
+async function copyWechat() {
+  const status = document.querySelector('#copyStatus');
+  try {
+    await navigator.clipboard.writeText(WECHAT);
+    status.textContent = '已复制微信号，请到微信添加。';
+  } catch {
+    status.textContent = '暂时无法复制，请长按微信号复制。';
+    const range = document.createRange();
+    range.selectNodeContents(document.querySelector('#wechat'));
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  }
+}
+document.querySelector('#copyWechat').addEventListener('click', copyWechat);
+loadPortfolio().catch(error => {
+  document.documentElement.dataset.portfolioReady = 'false';
+  console.error('作品集读取失败，精选媒体仍可直接打开。', error);
+});

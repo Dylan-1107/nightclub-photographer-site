@@ -1,0 +1,54 @@
+[
+  {
+    "file": "assets/system.css",
+    "sha256": "85999D756C3C66465F1937F3BEA6F629E32ABFDE2E56F1A8A3D304F18D5BC93B"
+  },
+  {
+    "file": "assets/system.js",
+    "sha256": "90779D1DF9CBC5B60A33D78BB0137429388377F023C1FE2442D2097FCE76B74A"
+  },
+  {
+    "file": "assets/ui/cards.css",
+    "sha256": "81EDD1470D338FE45208F90EE79C2F103F812432020AC5BDCC024EBF983519AE"
+  },
+  {
+    "file": "assets/ui/ui.js",
+    "sha256": "1230978A71FFA52A7C39CDA399568EE9302E3988B62C0F35D507929902F23A97"
+  },
+  {
+    "file": "assets/ui/base.css",
+    "sha256": "454353BE5ADC157F3F6562248BA941FBB9500AF004E6F506D83581DF9E155AF6"
+  },
+  {
+    "file": "assets/motion/motion.css",
+    "sha256": "AAB949EFF518C7F799D8D7C34032D8C94CB49D9CEF178EEBB19A5AF0D1D44551"
+  },
+  {
+    "file": "assets/motion/motion.js",
+    "sha256": "1534B78AD7AB20B436B7E10F76630146511AD7DAB289A8C0868CDDEA63010F3F"
+  },
+  {
+    "file": "assets/layout/layout.css",
+    "sha256": "F8AA0069CB9142E6EC3EEE6E99C7ABF3AA9712FBBF66E379D928702425F8FF29"
+  },
+  {
+    "file": "assets/layout/layout.js",
+    "sha256": "099B222DA8605315F11C8F2300F9FD3EDA9888B358CFABFFFC0BB2A1BECB49CE"
+  },
+  {
+    "file": "assets/moments/moments.js",
+    "sha256": "00B103CAB9C4906F20EA5A03DB90AA4662AD90BCB290441E52346E62A9ED74DA"
+  },
+  {
+    "file": "assets/moments/lib.js",
+    "sha256": "3996D0C693F6468419942B77D2BBDD611CB93BA5D3987275F4019AD80A6A5854"
+  },
+  {
+    "file": "assets/moments/picture-develops/moment.js",
+    "sha256": "E145611795A510F29D308456D664AB5B7C724F4B4B1CE3DE705009DF5BCAF4EB"
+  },
+  {
+    "file": "assets/moments/picture-develops/moment.css",
+    "sha256": "10716981A075AC19C2D2A70C7D5C80D6C10E73BB3BBF9FF7BD739CDD39876A9E"
+  }
+]

@@ -69,3 +69,9 @@
 - 素材联系表已核对；nav-mega 不适用后重新发牌得到 nav-centre，更新计划。文案草稿 copy-lint 为 0 FAIL / 0 WARN。
 - 压图脚本首次因本机缺少 tzdata 失败；改用 Python 标准库北京时间偏移，不依赖系统时区数据库。
 - 已生成 25 张照片和 14 个海报的独立 WebP 副本，原素材哈希核验见 evidence/asset-verification.json。Host Grotesk 从 google/fonts 官方仓库下载并保留 OFL 许可。
+
+[2026-12-05 07:51 Asia/Shanghai]
+- 基于 starter.html、hero-split 与 in-page-service 实现新首页：发牌浅色系统、六个内容段落、真实作品墙与微信联系。
+- 接入原版 system/layout/motion/picture-develops 文件；本地托管字体。保留 JSON 驱动和压缩视频顺序，查看器改用原生 dialog，具备键盘、手势、焦点返回、播放失败重试与微信复制。
+- 文案检查 0 FAIL / 0 WARN，页面五档浏览器检查尚在运行；本次提交标记为已改、未完成验收。
+- Git 首次提交因身份未配置失败；已采用本仓库现有提交身份作本地配置，随后审计素材批次 cf6b264 已推送本分支。
