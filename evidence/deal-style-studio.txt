@@ -1,0 +1,18 @@
+PALETTES for a studio (made for the trade; take the first, the next only when the first clashes with the client's own logo or photographs; ignore a "note" about layout):
+  putty-black-teal           Putty and black  bg #dedad3 surface #d3cec6 ink #0a0a0a accent #256f82  [light-neutral, photographic-neutral]
+      warm stone ground, teal accent; made for studio
+  cobalt-on-sand             Cobalt on sand  bg #e6dbc7 surface #ddd0b9 ink #062b8a accent #062b8a  [two-tone]
+      warm stone ground, navy accent; made for studio
+  stone-blueprint            Stone and blueprint  bg #dfdedb surface #d3d2ce ink #26251e accent #2456d6  [light-neutral]
+      warm stone ground, blue accent; made for studio
+  plan line 2: "palette putty-black-teal" and one sentence on why it fits a studio: what in the trade its warm stone ground and teal accent answer (the room, the material, the goods; never a fact the brief does not give)
+TYPE for service (take the first; all Google Fonts; headlines 400, text 400, 500 for buttons and labels; sentence case, sizes come from system.css):
+  host               Host Grotesk  (neo-grotesk; display 400, tracking -4% at hero size, axis wght; calm, precise)
+      suits: software, studios and agencies that want a quiet, exact page
+  zilla              Zilla Slab / Rethink Sans  (slab; display 400, tracking -2.4% at hero size, static; warm, trusted, bold)
+      suits: workshops, bike shops, outfitters and trades: a friendly slab
+  instrument-serif   Instrument Serif / Instrument Sans  (serif; display 400, tracking -1.6% at hero size, static; refined, calm, classic)
+      suits: brands, studios and firms that want a refined, editorial voice
+  (a word or editorial hero needs a weight or width axis: deal again with --axis)
+
+then: node D:/muse/taste-skill/skills/taste-skill/scripts/start.mjs css --page service --palette <id> --type <id> --radius soft --history .taste-skill/history.json

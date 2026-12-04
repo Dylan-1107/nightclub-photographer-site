@@ -1,0 +1,1 @@
+start: --trade "photography" names no trade; one of cafe, bakery, restaurant, hotel, wellness, studio, workshop, wedding, retail, law, clinic, agency, saas, devtool, fintech, ai, game, hardware, consumer-product

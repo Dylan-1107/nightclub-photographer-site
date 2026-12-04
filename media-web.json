@@ -1,0 +1,896 @@
+{
+  "generatedAt": "2026-12-05T07:38:37.790028+08:00",
+  "assets": {
+    "assets/photos/微信图片_2026-03-21_192557_672.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192557_672.jpg",
+      "sha256": "8c40837882dc1917373da868b2fa238b7207834ff651c64caf15755e404b4ee9",
+      "originalBytes": 2593023,
+      "variants": [
+        {
+          "file": "assets/web/media-01-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 18112
+        },
+        {
+          "file": "assets/web/media-01-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 46502
+        },
+        {
+          "file": "assets/web/media-01-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 88806
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192559_972.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192559_972.jpg",
+      "sha256": "a8554668f7beca08a32bec68f54de853bea0d7aa6779b7854c18d5c90a62d172",
+      "originalBytes": 2812915,
+      "variants": [
+        {
+          "file": "assets/web/media-02-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 13322
+        },
+        {
+          "file": "assets/web/media-02-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 33562
+        },
+        {
+          "file": "assets/web/media-02-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 62982
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192602_125.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192602_125.jpg",
+      "sha256": "0475575a0909ce32dc3e048940ca1f7ab83c11736cef08143a5ebaeedf4538ec",
+      "originalBytes": 2541914,
+      "variants": [
+        {
+          "file": "assets/web/media-03-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 14182
+        },
+        {
+          "file": "assets/web/media-03-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 36760
+        },
+        {
+          "file": "assets/web/media-03-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 67656
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192604_167.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192604_167.jpg",
+      "sha256": "d87cc522145aed1ebd24fa21acea9a6e0b77af190b30355425c7a5bad9f9df50",
+      "originalBytes": 3415282,
+      "variants": [
+        {
+          "file": "assets/web/media-04-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 12134
+        },
+        {
+          "file": "assets/web/media-04-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 30548
+        },
+        {
+          "file": "assets/web/media-04-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 55656
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192606_307.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192606_307.jpg",
+      "sha256": "b5c4f47fab1f28011a2ac86006409006e41c60ed31bcd0a047182d36f0ba9252",
+      "originalBytes": 4252305,
+      "variants": [
+        {
+          "file": "assets/web/media-05-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 18454
+        },
+        {
+          "file": "assets/web/media-05-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 51072
+        },
+        {
+          "file": "assets/web/media-05-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 98592
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192608_655.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192608_655.jpg",
+      "sha256": "bcda5f0d159b770ef665dd7f6b2d38f51526f71fd4e581dece6690b3861d7469",
+      "originalBytes": 2847092,
+      "variants": [
+        {
+          "file": "assets/web/media-06-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 10322
+        },
+        {
+          "file": "assets/web/media-06-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 25776
+        },
+        {
+          "file": "assets/web/media-06-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 47184
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192610_863.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192610_863.jpg",
+      "sha256": "27acc479efd68e3680aced62eaa23fec2f5b8a2bb1b42f10b84d7467b480003f",
+      "originalBytes": 3257186,
+      "variants": [
+        {
+          "file": "assets/web/media-07-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 11494
+        },
+        {
+          "file": "assets/web/media-07-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 29298
+        },
+        {
+          "file": "assets/web/media-07-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 54806
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192619_774.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192619_774.jpg",
+      "sha256": "0cf5b7546b0cfabd355db8f9e9ad3179da2012fea92ed5e314d1aaef073b6e0a",
+      "originalBytes": 2030949,
+      "variants": [
+        {
+          "file": "assets/web/media-08-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 19860
+        },
+        {
+          "file": "assets/web/media-08-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 63352
+        },
+        {
+          "file": "assets/web/media-08-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 124150
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192623_315.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192623_315.jpg",
+      "sha256": "d9f5a5eb9747e7583b11b16cf050af687c6748b304ed50e3e38cda19a510c5be",
+      "originalBytes": 4211442,
+      "variants": [
+        {
+          "file": "assets/web/media-09-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 15270
+        },
+        {
+          "file": "assets/web/media-09-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 42122
+        },
+        {
+          "file": "assets/web/media-09-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 80976
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192625_771.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192625_771.jpg",
+      "sha256": "cdd9d390018ea814f49790fdbd70e738b678bbc6f4f568ceb152d5b09c46f5d4",
+      "originalBytes": 4310389,
+      "variants": [
+        {
+          "file": "assets/web/media-10-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 19046
+        },
+        {
+          "file": "assets/web/media-10-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 58496
+        },
+        {
+          "file": "assets/web/media-10-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 115188
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192628_191.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192628_191.jpg",
+      "sha256": "ed31618a2600cc4331c49da012f9767b4435611362d8fd3ab6c3dd4912194b2a",
+      "originalBytes": 3464791,
+      "variants": [
+        {
+          "file": "assets/web/media-11-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 13374
+        },
+        {
+          "file": "assets/web/media-11-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 35178
+        },
+        {
+          "file": "assets/web/media-11-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 65042
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192630_153.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192630_153.jpg",
+      "sha256": "2b37a1dc117636ea3f438fe68f6fce1081de074615b2e38615966d7ab951cc62",
+      "originalBytes": 3963739,
+      "variants": [
+        {
+          "file": "assets/web/media-12-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 15120
+        },
+        {
+          "file": "assets/web/media-12-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 38944
+        },
+        {
+          "file": "assets/web/media-12-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 70898
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192632_885.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192632_885.jpg",
+      "sha256": "e717ec7789f433e4a05e76112400e8dfc639f18c3053b92555cad3afbf9769a3",
+      "originalBytes": 9334853,
+      "variants": [
+        {
+          "file": "assets/web/media-13-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 27872
+        },
+        {
+          "file": "assets/web/media-13-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 98564
+        },
+        {
+          "file": "assets/web/media-13-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 286160
+        }
+      ]
+    },
+    "assets/photos/微信图片_2026-03-21_192639_211.jpg": {
+      "source": "assets/photos/微信图片_2026-03-21_192639_211.jpg",
+      "sha256": "223ca7564c79520a1e485bf312069a4075a728f088f548e4b65df20771a2ee33",
+      "originalBytes": 3743079,
+      "variants": [
+        {
+          "file": "assets/web/media-14-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 21946
+        },
+        {
+          "file": "assets/web/media-14-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 56560
+        },
+        {
+          "file": "assets/web/media-14-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 104664
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192549.jpg": {
+      "source": "assets/photos/微信图片_20260321192549.jpg",
+      "sha256": "3b4ee28e6aea92f14954a635fed6450bd74ade5a119498e74def4db301c81ec3",
+      "originalBytes": 4803449,
+      "variants": [
+        {
+          "file": "assets/web/media-15-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 23702
+        },
+        {
+          "file": "assets/web/media-15-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 60202
+        },
+        {
+          "file": "assets/web/media-15-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 115364
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192742.jpg": {
+      "source": "assets/photos/微信图片_20260321192742.jpg",
+      "sha256": "62a4b324c1968999976fec59a4c21352ee1ac6898e8cba3429c2e57b9ea7747f",
+      "originalBytes": 3169282,
+      "variants": [
+        {
+          "file": "assets/web/media-16-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 8572
+        },
+        {
+          "file": "assets/web/media-16-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 21834
+        },
+        {
+          "file": "assets/web/media-16-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 41542
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192747.jpg": {
+      "source": "assets/photos/微信图片_20260321192747.jpg",
+      "sha256": "cb99efae80db5d516a0f5251c379289441cda90671118baabe5e6df90fa252ee",
+      "originalBytes": 4614691,
+      "variants": [
+        {
+          "file": "assets/web/media-17-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 17494
+        },
+        {
+          "file": "assets/web/media-17-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 46242
+        },
+        {
+          "file": "assets/web/media-17-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 129170
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192806.jpg": {
+      "source": "assets/photos/微信图片_20260321192806.jpg",
+      "sha256": "2c22c95353aac05168a9e8cff94bb7c228c5c4970f97440e6ff834cb97e68867",
+      "originalBytes": 1955322,
+      "variants": [
+        {
+          "file": "assets/web/media-18-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 17346
+        },
+        {
+          "file": "assets/web/media-18-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 47776
+        },
+        {
+          "file": "assets/web/media-18-1280.webp",
+          "width": 1280,
+          "height": 1920,
+          "bytes": 96272
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192822.jpg": {
+      "source": "assets/photos/微信图片_20260321192822.jpg",
+      "sha256": "b08f095f7d893b4ec9b399d3b5ce7a5dfb23469ff1989157e3caa2eb8f04d04e",
+      "originalBytes": 4450325,
+      "variants": [
+        {
+          "file": "assets/web/media-19-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 14296
+        },
+        {
+          "file": "assets/web/media-19-800.webp",
+          "width": 800,
+          "height": 533,
+          "bytes": 36270
+        },
+        {
+          "file": "assets/web/media-19-1280.webp",
+          "width": 1280,
+          "height": 853,
+          "bytes": 66600
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192828.jpg": {
+      "source": "assets/photos/微信图片_20260321192828.jpg",
+      "sha256": "8c2a3f10b431b1e70dac6bdf68fa23fc89f33bd338bef11206aa3b4b5d730c0c",
+      "originalBytes": 1665452,
+      "variants": [
+        {
+          "file": "assets/web/media-20-400.webp",
+          "width": 400,
+          "height": 599,
+          "bytes": 23714
+        },
+        {
+          "file": "assets/web/media-20-800.webp",
+          "width": 800,
+          "height": 1198,
+          "bytes": 61606
+        },
+        {
+          "file": "assets/web/media-20-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 116120
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192831.jpg": {
+      "source": "assets/photos/微信图片_20260321192831.jpg",
+      "sha256": "36bac1981019c4e37138bc7b1032adac717064fefcd67b1ef5e059ada08e01f6",
+      "originalBytes": 1356328,
+      "variants": [
+        {
+          "file": "assets/web/media-21-400.webp",
+          "width": 400,
+          "height": 599,
+          "bytes": 13494
+        },
+        {
+          "file": "assets/web/media-21-800.webp",
+          "width": 800,
+          "height": 1198,
+          "bytes": 33030
+        },
+        {
+          "file": "assets/web/media-21-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 62250
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192835.jpg": {
+      "source": "assets/photos/微信图片_20260321192835.jpg",
+      "sha256": "78a68f55767238c71e05f7bc10e5372b386c2c85fba6a002d85ee7b45d4f0b33",
+      "originalBytes": 1449586,
+      "variants": [
+        {
+          "file": "assets/web/media-22-400.webp",
+          "width": 400,
+          "height": 599,
+          "bytes": 18558
+        },
+        {
+          "file": "assets/web/media-22-800.webp",
+          "width": 800,
+          "height": 1198,
+          "bytes": 47540
+        },
+        {
+          "file": "assets/web/media-22-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 93618
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192839.jpg": {
+      "source": "assets/photos/微信图片_20260321192839.jpg",
+      "sha256": "e3e5642176d4999c2f0adc01389d630039b8096defd658cb5825d76e5f39fed6",
+      "originalBytes": 2933323,
+      "variants": [
+        {
+          "file": "assets/web/media-23-400.webp",
+          "width": 400,
+          "height": 267,
+          "bytes": 14594
+        },
+        {
+          "file": "assets/web/media-23-800.webp",
+          "width": 800,
+          "height": 534,
+          "bytes": 40130
+        },
+        {
+          "file": "assets/web/media-23-1280.webp",
+          "width": 1280,
+          "height": 855,
+          "bytes": 78254
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192849.jpg": {
+      "source": "assets/photos/微信图片_20260321192849.jpg",
+      "sha256": "7bcc6953388ccbf0e1aac36a7c72832630a8b97c37244ae64b66ae1f916a25cb",
+      "originalBytes": 748940,
+      "variants": [
+        {
+          "file": "assets/web/media-24-400.webp",
+          "width": 400,
+          "height": 599,
+          "bytes": 17204
+        },
+        {
+          "file": "assets/web/media-24-800.webp",
+          "width": 800,
+          "height": 1198,
+          "bytes": 42162
+        },
+        {
+          "file": "assets/web/media-24-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 82476
+        }
+      ]
+    },
+    "assets/photos/微信图片_20260321192855.jpg": {
+      "source": "assets/photos/微信图片_20260321192855.jpg",
+      "sha256": "18f5a03342d379efd6ba6287cf1e308a3ec5cadb37cdcc4bbf5b515c2eeb3e64",
+      "originalBytes": 2189076,
+      "variants": [
+        {
+          "file": "assets/web/media-25-400.webp",
+          "width": 400,
+          "height": 599,
+          "bytes": 16364
+        },
+        {
+          "file": "assets/web/media-25-800.webp",
+          "width": 800,
+          "height": 1198,
+          "bytes": 45502
+        },
+        {
+          "file": "assets/web/media-25-1280.webp",
+          "width": 1280,
+          "height": 1916,
+          "bytes": 91490
+        }
+      ]
+    },
+    "assets/thumbs/2026.3.21嘉宾现场_1.jpg": {
+      "source": "assets/thumbs/2026.3.21嘉宾现场_1.jpg",
+      "sha256": "c5663f90b7417bd66b0095b6f63d5dfc179a7a4ebc8b18c57cdd6d90561ad78d",
+      "originalBytes": 55667,
+      "variants": [
+        {
+          "file": "assets/web/media-26-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 4868
+        },
+        {
+          "file": "assets/web/media-26-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 11952
+        }
+      ]
+    },
+    "assets/thumbs/0422那奇沃夫kkluv.jpg": {
+      "source": "assets/thumbs/0422那奇沃夫kkluv.jpg",
+      "sha256": "820d24ba513dac966bf77e0ae4de031a689feea76a061396e06b74370683968a",
+      "originalBytes": 158660,
+      "variants": [
+        {
+          "file": "assets/web/media-27-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 7428
+        },
+        {
+          "file": "assets/web/media-27-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 18006
+        }
+      ]
+    },
+    "assets/thumbs/2026.3.14嘉宾回顾_1_.jpg": {
+      "source": "assets/thumbs/2026.3.14嘉宾回顾_1_.jpg",
+      "sha256": "7b1803f6c6fafa0e3f43d815aa884303fca9aad2ce72af7609050e21cb84268d",
+      "originalBytes": 227681,
+      "variants": [
+        {
+          "file": "assets/web/media-28-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 11210
+        },
+        {
+          "file": "assets/web/media-28-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 28072
+        }
+      ]
+    },
+    "assets/thumbs/0715下角说唱之神.jpg": {
+      "source": "assets/thumbs/0715下角说唱之神.jpg",
+      "sha256": "5940a61e3e7e8352177ce7878f64e9a6c29881378ef35c6ca8d2a0577d3f61ab",
+      "originalBytes": 380157,
+      "variants": [
+        {
+          "file": "assets/web/media-29-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 10266
+        },
+        {
+          "file": "assets/web/media-29-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 33930
+        }
+      ]
+    },
+    "assets/thumbs/bdfbf37b491f48edb8fe45263ab81f09_raw.jpg": {
+      "source": "assets/thumbs/bdfbf37b491f48edb8fe45263ab81f09_raw.jpg",
+      "sha256": "aa232f22787ccb31797aee13cea5c264884b8dec4aed9d41dadac8a1239b238c",
+      "originalBytes": 425402,
+      "variants": [
+        {
+          "file": "assets/web/media-30-400.webp",
+          "width": 400,
+          "height": 711,
+          "bytes": 22774
+        },
+        {
+          "file": "assets/web/media-30-800.webp",
+          "width": 800,
+          "height": 1422,
+          "bytes": 54844
+        }
+      ]
+    },
+    "assets/thumbs/06776f94dff9a8d20fb3e103439e6810_raw.jpg": {
+      "source": "assets/thumbs/06776f94dff9a8d20fb3e103439e6810_raw.jpg",
+      "sha256": "6137b1570843cb2d3e274e002a59b61e37df5bf53229d41c2d805837f0a6c70e",
+      "originalBytes": 240964,
+      "variants": [
+        {
+          "file": "assets/web/media-31-400.webp",
+          "width": 400,
+          "height": 711,
+          "bytes": 18028
+        },
+        {
+          "file": "assets/web/media-31-800.webp",
+          "width": 800,
+          "height": 1422,
+          "bytes": 41450
+        }
+      ]
+    },
+    "assets/thumbs/1.17嘉宾现场.jpg": {
+      "source": "assets/thumbs/1.17嘉宾现场.jpg",
+      "sha256": "e346b240baed828cea7d5daf2f9e71a0bbc76fcc86c8052c9492f4b591b6c123",
+      "originalBytes": 89178,
+      "variants": [
+        {
+          "file": "assets/web/media-32-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 5258
+        },
+        {
+          "file": "assets/web/media-32-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 11588
+        }
+      ]
+    },
+    "assets/thumbs/10.31嘉宾现场回顾-1.jpg": {
+      "source": "assets/thumbs/10.31嘉宾现场回顾-1.jpg",
+      "sha256": "6dba2153c11d6dc3773730a4b68dae0ed9f8b93d004e8a1b69e879421f2c9e37",
+      "originalBytes": 116583,
+      "variants": [
+        {
+          "file": "assets/web/media-33-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 6332
+        },
+        {
+          "file": "assets/web/media-33-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 14692
+        }
+      ]
+    },
+    "assets/thumbs/12.6现场回顾.jpg": {
+      "source": "assets/thumbs/12.6现场回顾.jpg",
+      "sha256": "3929188540a6206cf8ed8d3d622dd653fe537c24a2697778242e3dd062b67eb2",
+      "originalBytes": 135749,
+      "variants": [
+        {
+          "file": "assets/web/media-34-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 8380
+        },
+        {
+          "file": "assets/web/media-34-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 19304
+        }
+      ]
+    },
+    "assets/thumbs/2026.3.1现场回顾.jpg": {
+      "source": "assets/thumbs/2026.3.1现场回顾.jpg",
+      "sha256": "e489b3893754ff222b5c0325c5ef6de3965ce543bf7e9bdfbbf7e080405b701f",
+      "originalBytes": 99462,
+      "variants": [
+        {
+          "file": "assets/web/media-35-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 5644
+        },
+        {
+          "file": "assets/web/media-35-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 13354
+        }
+      ]
+    },
+    "assets/thumbs/f6e908664b6f313e2510e2e8bea779ef_raw.jpg": {
+      "source": "assets/thumbs/f6e908664b6f313e2510e2e8bea779ef_raw.jpg",
+      "sha256": "82adbdb20f0f23184427543d0905e949c990dc1ce2f6574054722bf4050d58b1",
+      "originalBytes": 206470,
+      "variants": [
+        {
+          "file": "assets/web/media-36-400.webp",
+          "width": 400,
+          "height": 711,
+          "bytes": 19766
+        },
+        {
+          "file": "assets/web/media-36-800.webp",
+          "width": 800,
+          "height": 1422,
+          "bytes": 52818
+        }
+      ]
+    },
+    "assets/thumbs/hanji_1.jpg": {
+      "source": "assets/thumbs/hanji_1.jpg",
+      "sha256": "3ec16fbc3413a8126f74366a2c067d539ca5a007652e20717a834f0fdccdbe45",
+      "originalBytes": 137222,
+      "variants": [
+        {
+          "file": "assets/web/media-37-400.webp",
+          "width": 400,
+          "height": 600,
+          "bytes": 9190
+        },
+        {
+          "file": "assets/web/media-37-800.webp",
+          "width": 800,
+          "height": 1200,
+          "bytes": 22230
+        }
+      ]
+    },
+    "assets/thumbs/THATZZ_N次方.jpg": {
+      "source": "assets/thumbs/THATZZ_N次方.jpg",
+      "sha256": "b0c3781ff15ac1b724952ecbe02b3836e196e0cc236f1f09302cfc783ade5f66",
+      "originalBytes": 175457,
+      "variants": [
+        {
+          "file": "assets/web/media-38-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 12452
+        },
+        {
+          "file": "assets/web/media-38-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 25048
+        }
+      ]
+    },
+    "assets/thumbs/THATZZ_日月湾1.jpg": {
+      "source": "assets/thumbs/THATZZ_日月湾1.jpg",
+      "sha256": "cb83db0795f6aafbeea61c5e58e5326bc303894584993bb3ffe1ae467c261831",
+      "originalBytes": 287892,
+      "variants": [
+        {
+          "file": "assets/web/media-39-400.webp",
+          "width": 400,
+          "height": 225,
+          "bytes": 15254
+        },
+        {
+          "file": "assets/web/media-39-800.webp",
+          "width": 800,
+          "height": 450,
+          "bytes": 43630
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4 @@
+
+== index.html  (76 words)  0 FAIL, 1 WARN
+  WARN copy-eyebrows        5 eyebrow or kicker labels
+       fix: one or two a page; a heading that names the thing needs no label over it

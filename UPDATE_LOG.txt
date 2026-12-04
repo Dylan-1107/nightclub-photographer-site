@@ -58,3 +58,14 @@
 [2026-03-25 00:00 Asia/Shanghai]
 - 隐藏所有视频播放层里的视频信息文案
 - 不再显示分辨率 / 时长 / 文件大小 / “视频”字样
+
+[2026-12-05 07:43 Asia/Shanghai]
+- 安装 taste-skill 并固定 v2.5.1（f6b7657），完整阅读规定的五份 references，启动原版 gate。
+- 审旧页：copy-lint 0 FAIL / 1 WARN；1440 与 390 截图已亲自查看，证据 evidence/before。
+- 按规范发牌，记录设计方向、事实表、文案、未来用法与接口草图：docs/REDESIGN_PLAN.md、docs/COPY.md、docs/AUDIT.md。
+- 新增只读原素材的网页副本生成/核验工具 scripts/prepare_assets.py，尚未修改页面实现。
+
+[2026-12-05 07:39 Asia/Shanghai]
+- 素材联系表已核对；nav-mega 不适用后重新发牌得到 nav-centre，更新计划。文案草稿 copy-lint 为 0 FAIL / 0 WARN。
+- 压图脚本首次因本机缺少 tzdata 失败；改用 Python 标准库北京时间偏移，不依赖系统时区数据库。
+- 已生成 25 张照片和 14 个海报的独立 WebP 副本，原素材哈希核验见 evidence/asset-verification.json。Host Grotesk 从 google/fonts 官方仓库下载并保留 OFL 许可。

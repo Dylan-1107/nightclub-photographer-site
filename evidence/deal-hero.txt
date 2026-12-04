@@ -1,0 +1,22 @@
+hero: split (Split, the picture on the right)  demo: <skill>/assets/layout/hero-split.html
+  Text left, the real thing right, both whole on the first screen: a photograph of the product in use, the place or the people; a phone or one window for software.
+  h1: --ly-h1 72 / 40px, leading 1.02, at most 3 / 3 lines, 45 characters
+  grid:
+    text: span-5 (519), top-aligned: the first line (a notice line or the h1) on the picture's top line, y 120
+    visual: span-6 start-7 (628), ending on the right line, as tall as the hero's content box (716 at 1440x900: 900 - 120 - 64)
+  at 1440:
+    hero: 1440x900
+    text: 519 wide; a notice line 14px at y 120, 16 to the h1; h1 72/1.02 on 3 lines from y 158 (from y 120 with no notice line, its capitals trimmed to the picture's top); lead 20/30 on 3 lines, max 42ch, 24 under the h1; buttons 44, 32 under the lead
+    visual: 628x716 at x 732, y 120 (48 under the header), radius --r-lg on all four corners
+    float: one opaque card 300 wide, flat (a hairline, no shadow), 24 in from the picture's lower-left: a live fact (out of the oven at 10:30, next free slot)
+    measured: hero 900/900, h1 72px (weight 400) on 3 lines, its box from y 158, the visual 628x716 at x 732, y 120
+  at 390:
+    hero: 844: exactly one screen
+    text: h1 40 on 2 lines from y 134 under the notice line, lead 17/25.5 on 4 lines, buttons stacked full width (44 + 12 + 44)
+    visual: 342 x what is left (303 here, at least 240), 32 under the buttons, cover-cropped round the subject
+    measured: hero 844/844, h1 40px on 2 lines from y 134, the visual 342x303 at y 517
+  moment: none on a photograph (the float card's dot breathes every 2.4 s); one loop inside a window or phone for software
+  grounds and effects: none (kind other: flat colour, photographs, type; --kind tech for hardware); moments: one or two photo- and type-led ones (moments.mjs pick --page <kind>)
+  mistakes: the picture out to the viewport edge (one-sided bleed); a photograph cropped through faces; the picture above the text on a phone; a picture narrower than six columns; the float card covering the subject; a second float card
+
+type: the pairing start.mjs dealt (VI-02); keep its :root lines as printed (headlines 400; 400 to 500 on tech).

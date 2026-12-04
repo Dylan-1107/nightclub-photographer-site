@@ -1,2 +1,6 @@
 assets/videos/*
+.taste-skill/chrome*/
+.taste-skill/tmp/
+.taste-skill/gate/chrome*/
+node_modules/
 
