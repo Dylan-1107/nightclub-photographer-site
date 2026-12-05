@@ -21,6 +21,22 @@ function imageVariant(asset, width) {
   return asset.variants.find(variant => variant.width >= width) || asset.variants.at(-1);
 }
 
+// cover 的实际画面可能比画框宽；按画框和素材比例选副本，避免竖高框放大横图。
+function syncImageSize(image) {
+  const sourceWidth = Number(image.getAttribute('width'));
+  const sourceHeight = Number(image.getAttribute('height'));
+  if (getComputedStyle(image).objectFit !== 'cover' || !sourceWidth || !sourceHeight) return;
+  const width = Math.ceil(Math.max(image.clientWidth, image.clientHeight * sourceWidth / sourceHeight));
+  if (width > 0 && image.sizes !== `${width}px`) image.sizes = `${width}px`;
+}
+
+const responsiveImages = document.querySelectorAll('img[data-source="client"][srcset]');
+const imageSizeObserver = new ResizeObserver(entries => entries.forEach(entry => syncImageSize(entry.target)));
+responsiveImages.forEach(image => {
+  syncImageSize(image);
+  imageSizeObserver.observe(image);
+});
+
 function updateGallery(kind, indices) {
   const links = document.querySelectorAll(`[data-gallery="${kind}"] > a`);
   links.forEach((link, position) => {
@@ -32,11 +48,12 @@ function updateGallery(kind, indices) {
     link.dataset.viewIndex = String(index);
     link.href = kind === 'photo' ? imageVariant(item.web, 1280).file : item.file;
     link.setAttribute('aria-label', `${kind === 'photo' ? '查看照片' : '播放视频'} ${index + 1}`);
-    // sizes 由静态布局声明；更新 JSON 素材时保留各尺寸副本供浏览器按栏宽选取。
+    // 候选来自既有网页副本；cover 再根据实际画框计算需要的画面宽度。
     image.srcset = item.web.variants.map(candidate => `${candidate.file} ${candidate.width}w`).join(', ');
     image.src = variant.file;
     image.width = variant.width;
     image.height = variant.height;
+    syncImageSize(image);
   });
 }
 

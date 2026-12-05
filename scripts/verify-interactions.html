@@ -60,6 +60,26 @@ try {
     assert(!doc().querySelector('video') && !win().performance.getEntriesByType('resource').some(entry => /\.mp4/.test(entry.name)), '点击前加载了视频');
     return '25 张照片、14 条视频；首页 6/4；点击前视频请求为 0';
   });
+  await test('首页网页副本解码与画框像素', async () => {
+    const images = [...doc().querySelectorAll('img[data-source="client"]')];
+    let largest = 0;
+    for (const image of images) {
+      image.scrollIntoView({ behavior: 'instant', block: 'center' });
+      await image.decode();
+      // 独立 Image 不带 srcset，读到实际文件像素，避免 naturalWidth 的密度校正影响判断。
+      const source = new (win().Image)();
+      source.src = image.currentSrc;
+      await source.decode();
+      assert(new URL(source.src).pathname.startsWith('/assets/web/'), '首页请求了原素材');
+      const box = { width: image.clientWidth, height: image.clientHeight };
+      const contain = ['contain', 'scale-down'].includes(win().getComputedStyle(image).objectFit);
+      const scale = (contain ? Math.min : Math.max)(box.width / source.naturalWidth, box.height / source.naturalHeight);
+      assert(scale <= 1.01, `网页副本实际像素不足：${source.src.split('/').pop()}，放大 ${scale.toFixed(2)} 倍`);
+      largest = Math.max(largest, scale);
+      if (width === 390) assert(image.naturalWidth <= Math.max(300, box.width * 2.2), '390 网页副本再次超过原版 perf 尺寸阈值');
+    }
+    return `${images.length}/13 首页图片使用网页副本并解码；实际像素最大放大 ${largest.toFixed(2)} 倍；390 尺寸阈值同验`;
+  });
   await test('25 张照片解码、循环与焦点返回', async () => {
     const trigger = doc().querySelector('[data-view-kind="photo"][data-view-index="0"]');
     trigger.click();

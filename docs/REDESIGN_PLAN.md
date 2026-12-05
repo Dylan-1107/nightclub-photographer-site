@@ -47,3 +47,5 @@ Voice：facts-only 为主，借用 freelancer 的直接口语；第一人称只�
 
 2026-12-05 19:23 Asia/Shanghai 剩余性能修复：原版 perf 将图片 naturalWidth 与实际显示宽度比较，超过2.2倍计数；此前服务/联系固定1280宽、十张缩略图固定800宽，390档实际342宽，产生12个oversized。沿用既有400/800/1280网页副本与media-web.json，不重新生成或改原素材；静态img声明对应布局的srcset/sizes，updateGallery仅同步JSON里的候选集，保留栏宽声明。低于首屏的照片lazy/async，查看器继续用1280网页副本。页脚沟通提示定稿为日期、地点两条，COPY同步删除第三条。
 
+2026-12-05 19:35 Asia/Shanghai 选图清晰度补充（先于实现）：完整一致性复验发现，cover 画框不能只按栏宽选图。网页的使用方式、版式、素材均沿用；syncImageSize(image): void 根据真实画框和原图比例，将 sizes 同步为 max(画框宽, 画框高×原图宽高比)，ResizeObserver 在画框变化时重算，JSON 更新宽高后也调用。这样窄高画框能取得足够像素，390又不必固定下载1280宽。沿用现有网页副本，不生成裁切图，不修改原素材或检查器。验证工具直接解码 currentSrc 对应的独立图片，比较实际文件像素与 cover 所需像素；同时保留原版 perf 与 consistency 的独立结果。
+

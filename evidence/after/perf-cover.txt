@@ -1,0 +1,54 @@
+
+perf index.html @ 1440px
+  PASS  host CPU load (before/after)               14/5 %         
+  PASS  total transfer                             778.2 KiB      html 4.9K  css 55.4K  js 54.7K  font 80.1K  img 572K  other 11.2K
+  PASS  requests                                   35             35 by load
+  PASS  images bytes                               572 KiB        14 files
+  PASS  largest image                              96.5 KiB       web/media-05-1280.webp
+  PASS  JS parsed                                  150.2 KiB      8 files, 54.7K gz
+  PASS  CSS                                        55.4 KiB       6 files
+  PASS  font families                              1              Host Grotesk
+  PASS  font files                                 1              80.1K
+  PASS  font bytes                                 80.1 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              12 marked lazy in the page source, set eager by system.js once the page has loaded
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        72 ms          runs 3, 68..512
+  PASS  LCP (CPU, relative)                        72 ms          runs 3, 68..528, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                6 screens      DOM 218 nodes
+
+perf index.html @ 390px
+  PASS  host CPU load (before/after)               14/5 %         
+  PASS  total transfer                             425.3 KiB      html 4.9K  css 55.4K  js 54.7K  font 80.1K  img 219.5K  other 10.8K
+  PASS  requests                                   33             33 by load
+  PASS  images bytes                               219.5 KiB      13 files
+  PASS  largest image                              50.1 KiB       web/media-05-800.webp
+  PASS  JS parsed                                  150.2 KiB      8 files, 54.7K gz
+  PASS  CSS                                        55.4 KiB       6 files
+  PASS  font families                              1              Host Grotesk
+  PASS  font files                                 1              80.1K
+  PASS  font bytes                                 80.1 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              12 marked lazy in the page source, set eager by system.js once the page has loaded
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        64 ms          runs 3, 60..64
+  PASS  LCP (CPU, relative)                        64 ms          runs 3, 60..64, img
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                8 screens      DOM 218 nodes
+
+SUMMARY index.html: 0 FAIL, 0 WARN  -> PASS

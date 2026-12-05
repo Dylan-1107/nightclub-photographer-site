@@ -102,3 +102,10 @@
 - 原版perf同法复验：SUMMARY index.html: 0 FAIL, 0 WARN  -> PASS；390总传输699.2降为371.7KiB，1440为651.8KiB，oversized两档均0，证据 evidence/after/perf-resumed.txt/json；原始失败保留perf.txt/json。
 - 原素材39/39哈希一致，25照片/14视频、103副本、13原版kit完整性0问题。五档一致性、截图亲看、功能与正式GATE继续执行，尚未交卷。
 
+
+[2026-12-05 19:37 Asia/Shanghai]
+- 补栏宽选图后完整一致性为18 FAIL / 17 WARN，原文 evidence/after/consistency-resumed.txt；其中17项是cover画框所需高度像素未被栏宽计算覆盖，另1项为既有768原版大按钮阈值冲突。原始报告与裁图完整保留。
+- app.js增加按真实画框和素材比例计算sizes，并在ResizeObserver与JSON更新时同步；只使用现有网页副本，未改原图、版式、kit或检查器。验证工具增加独立解码currentSrc，避免srcset密度校正干扰真实像素核验。
+- 功能同法复验1440为9 PASS / 0 FAIL、390为10 PASS / 0 FAIL；首页13张副本均真实解码且不放大，证据evidence/after/interactions.json。
+- 原版perf复验SUMMARY index.html: 0 FAIL, 0 WARN  -> PASS；390总传输425.3KiB、1440为778.2KiB，oversized均0、CLS均0，证据evidence/after/perf-cover.txt/json。copy页面和草稿0 FAIL / 0 WARN，完整性0问题。五档与正式GATE仍待。
+
