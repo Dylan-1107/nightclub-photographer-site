@@ -6,6 +6,15 @@
   font-weight: 300 800;
   font-display: swap;
 }
+/* 发牌字体不含汉字；中文显式使用设备上的中文无衬线字体。 */
+@font-face {
+  font-family: "Host Grotesk";
+  src: local("Microsoft YaHei UI"), local("Microsoft YaHei"), local("PingFang SC"), local("Noto Sans CJK SC"), local("Noto Sans SC");
+  font-style: normal;
+  font-weight: 300 800;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF;
+  font-display: swap;
+}
 
 /* in-page-service 的照片容器；动效完全由原版 moment 驱动。 */
 .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: var(--ly-fit); }

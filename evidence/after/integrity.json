@@ -1,0 +1,209 @@
+{
+  "checkedAt": "2026-12-05T08:19:19.809004+08:00",
+  "baseline": "4a4935a",
+  "branch": "Dylan-1107/codex-redesign",
+  "counts": {
+    "photo": 25,
+    "video": 14
+  },
+  "registeredFiles": [
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192557_672.jpg",
+      "bytes": 2593023,
+      "sha256": "8c40837882dc1917373da868b2fa238b7207834ff651c64caf15755e404b4ee9"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192559_972.jpg",
+      "bytes": 2812915,
+      "sha256": "a8554668f7beca08a32bec68f54de853bea0d7aa6779b7854c18d5c90a62d172"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192602_125.jpg",
+      "bytes": 2541914,
+      "sha256": "0475575a0909ce32dc3e048940ca1f7ab83c11736cef08143a5ebaeedf4538ec"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192604_167.jpg",
+      "bytes": 3415282,
+      "sha256": "d87cc522145aed1ebd24fa21acea9a6e0b77af190b30355425c7a5bad9f9df50"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192606_307.jpg",
+      "bytes": 4252305,
+      "sha256": "b5c4f47fab1f28011a2ac86006409006e41c60ed31bcd0a047182d36f0ba9252"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192608_655.jpg",
+      "bytes": 2847092,
+      "sha256": "bcda5f0d159b770ef665dd7f6b2d38f51526f71fd4e581dece6690b3861d7469"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192610_863.jpg",
+      "bytes": 3257186,
+      "sha256": "27acc479efd68e3680aced62eaa23fec2f5b8a2bb1b42f10b84d7467b480003f"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192619_774.jpg",
+      "bytes": 2030949,
+      "sha256": "0cf5b7546b0cfabd355db8f9e9ad3179da2012fea92ed5e314d1aaef073b6e0a"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192623_315.jpg",
+      "bytes": 4211442,
+      "sha256": "d9f5a5eb9747e7583b11b16cf050af687c6748b304ed50e3e38cda19a510c5be"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192625_771.jpg",
+      "bytes": 4310389,
+      "sha256": "cdd9d390018ea814f49790fdbd70e738b678bbc6f4f568ceb152d5b09c46f5d4"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192628_191.jpg",
+      "bytes": 3464791,
+      "sha256": "ed31618a2600cc4331c49da012f9767b4435611362d8fd3ab6c3dd4912194b2a"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192630_153.jpg",
+      "bytes": 3963739,
+      "sha256": "2b37a1dc117636ea3f438fe68f6fce1081de074615b2e38615966d7ab951cc62"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192632_885.jpg",
+      "bytes": 9334853,
+      "sha256": "e717ec7789f433e4a05e76112400e8dfc639f18c3053b92555cad3afbf9769a3"
+    },
+    {
+      "file": "assets/photos/微信图片_2026-03-21_192639_211.jpg",
+      "bytes": 3743079,
+      "sha256": "223ca7564c79520a1e485bf312069a4075a728f088f548e4b65df20771a2ee33"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192549.jpg",
+      "bytes": 4803449,
+      "sha256": "3b4ee28e6aea92f14954a635fed6450bd74ade5a119498e74def4db301c81ec3"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192742.jpg",
+      "bytes": 3169282,
+      "sha256": "62a4b324c1968999976fec59a4c21352ee1ac6898e8cba3429c2e57b9ea7747f"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192747.jpg",
+      "bytes": 4614691,
+      "sha256": "cb99efae80db5d516a0f5251c379289441cda90671118baabe5e6df90fa252ee"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192806.jpg",
+      "bytes": 1955322,
+      "sha256": "2c22c95353aac05168a9e8cff94bb7c228c5c4970f97440e6ff834cb97e68867"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192822.jpg",
+      "bytes": 4450325,
+      "sha256": "b08f095f7d893b4ec9b399d3b5ce7a5dfb23469ff1989157e3caa2eb8f04d04e"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192828.jpg",
+      "bytes": 1665452,
+      "sha256": "8c2a3f10b431b1e70dac6bdf68fa23fc89f33bd338bef11206aa3b4b5d730c0c"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192831.jpg",
+      "bytes": 1356328,
+      "sha256": "36bac1981019c4e37138bc7b1032adac717064fefcd67b1ef5e059ada08e01f6"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192835.jpg",
+      "bytes": 1449586,
+      "sha256": "78a68f55767238c71e05f7bc10e5372b386c2c85fba6a002d85ee7b45d4f0b33"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192839.jpg",
+      "bytes": 2933323,
+      "sha256": "e3e5642176d4999c2f0adc01389d630039b8096defd658cb5825d76e5f39fed6"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192849.jpg",
+      "bytes": 748940,
+      "sha256": "7bcc6953388ccbf0e1aac36a7c72832630a8b97c37244ae64b66ae1f916a25cb"
+    },
+    {
+      "file": "assets/photos/微信图片_20260321192855.jpg",
+      "bytes": 2189076,
+      "sha256": "18f5a03342d379efd6ba6287cf1e308a3ec5cadb37cdcc4bbf5b515c2eeb3e64"
+    },
+    {
+      "file": "assets/videos_compressed/v14.mp4",
+      "bytes": 14223248,
+      "sha256": "ba36ec1ad87ed3e255a84b89705d95d856c86ff458a31be0abfed64c50285ed8"
+    },
+    {
+      "file": "assets/videos_compressed/v01.mp4",
+      "bytes": 10079528,
+      "sha256": "fbeb21e6498aea1273a5c905de1668b3035f7fc7a95cd8c1f8dcf697852a38d0"
+    },
+    {
+      "file": "assets/videos_compressed/v07.mp4",
+      "bytes": 10492355,
+      "sha256": "96c10de20a7eb8e4ce8b7cf3d81b064e6d7238664469bfe729dea2f4cad1fc00"
+    },
+    {
+      "file": "assets/videos_compressed/v03.mp4",
+      "bytes": 10636473,
+      "sha256": "82f69d0d2424da8c1d9865485dc69297102f763b262e40bb92faec4c0278d9c5"
+    },
+    {
+      "file": "assets/videos_compressed/v09.mp4",
+      "bytes": 4452341,
+      "sha256": "996e08c93a3546b61701f6428c6f074eb71cf617f953723acbf155c655b508a5"
+    },
+    {
+      "file": "assets/videos_compressed/v02.mp4",
+      "bytes": 4949447,
+      "sha256": "982fcecb6dfc2200f692dc2d71a31f34089c233ebb938201b42641564aceddb9"
+    },
+    {
+      "file": "assets/videos_compressed/v04.mp4",
+      "bytes": 10091181,
+      "sha256": "ae4e2fe3aa6944461853cc69c1a83e56425074829a1fe27f637839bf927d4b9e"
+    },
+    {
+      "file": "assets/videos_compressed/v05.mp4",
+      "bytes": 14305345,
+      "sha256": "80b4304ec13d593ef8baa64f19e6b2193356a2cb18370ecc4c00001298a0cf57"
+    },
+    {
+      "file": "assets/videos_compressed/v06.mp4",
+      "bytes": 7252581,
+      "sha256": "0ae3bfd10a6def1a84d7e79e4145883ce011ed43bf9d1de793c4014edb0ff9f6"
+    },
+    {
+      "file": "assets/videos_compressed/v08.mp4",
+      "bytes": 13225685,
+      "sha256": "d39466804a96b006411968226fca4c4a18eecb611ec034d60a23ae0741cbca58"
+    },
+    {
+      "file": "assets/videos_compressed/v10.mp4",
+      "bytes": 5020477,
+      "sha256": "7d37911268bc614ffa38c054c415416ff5838b4e6e28810a1e35060db3760580"
+    },
+    {
+      "file": "assets/videos_compressed/v11.mp4",
+      "bytes": 20357931,
+      "sha256": "1bbac337cc46c93f2f88bacbaa04c8120618195825eb7a95433367a426ea1bf2"
+    },
+    {
+      "file": "assets/videos_compressed/v12.mp4",
+      "bytes": 9988387,
+      "sha256": "864c79acdb1267969473d1bf4f3e1b51f978b80514eeb2e353b033c60b1cc94d"
+    },
+    {
+      "file": "assets/videos_compressed/v13.mp4",
+      "bytes": 8517945,
+      "sha256": "678bfbb8a7456ce46dfde7be94de6cffb36d84749e0b3ce6af4e8e0afa284542"
+    }
+  ],
+  "webCopies": 103,
+  "kitFiles": 13,
+  "issues": []
+}

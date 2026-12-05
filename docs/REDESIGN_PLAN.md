@@ -41,3 +41,7 @@ Voice：facts-only 为主，借用 freelancer 的直接口语；第一人称只�
 验收：原规范 copy-lint、consistency、layout check、shoot、perf 与 gate；五档尺寸截图；真实浏览器功能验收；原图哈希与媒体登记完整性；UPDATE_LOG 留档后提交推送本分支；R2 发一封含原始 GATE 行与截图位置的完工信；王姐独立复核。
 
 2026-12-05 08:07 Asia/Shanghai 验证后调整：服务与联系照片填满各自内容窗；平板堆叠时图片占剩余空间，修正 768 超高。照片与视频用规范 work grid 的列间距，手机按 g2m 分成两个整屏组，六张照片/四条视频均保留。海报 contain 保留完整画面；网页副本固定 800 宽避免错误的 cover 尺寸选择。页脚保留 close-type，加入三条实际沟通提示填补无意义空白。
+
+浏览器功能核验工具用法（先于实现，2026-12-05 08:09 Asia/Shanghai）：node scripts/verify_interactions.mjs；工具提供仅绑定 127.0.0.1 的临时静态服务，依次调用原版 shoot.mjs 开一个无窗口 Chrome。测试页在同源 iframe 打开原站，通过真实 DOM 点击、图片解码、视频解码与播放，验证 JSON 次序、25/14 全量访问、返回焦点、手机导航、复制结果和加载失败重试。测试页 POST 仅包含断言结果，落 evidence/after/interactions.json；不修改站点、kit 或检查器。合成方向键/触摸事件只能证明应用事件处理，实体手机手势、系统剪贴板和微信添加仍由主人复核。
+接口：serveProject(request,response)、runWidth(width)、testFrame(frame)、report(results)，复用规范已有浏览器启动/截图，不新装框架。
+

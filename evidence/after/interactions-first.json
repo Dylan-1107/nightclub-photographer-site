@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-12-05 08:11:57 +08:00",
+  "browser": "原版 taste-skill shoot.mjs，单实例无窗口 Chrome",
+  "results": [
+    {
+      "width": 1440,
+      "checks": [
+        {
+          "name": "登记数量、精选与前四视频顺序",
+          "pass": true,
+          "detail": "25 张照片、14 条视频；首页 6/4；点击前视频请求为 0"
+        },
+        {
+          "name": "25 张照片解码、循环与焦点返回",
+          "pass": true,
+          "detail": "25/25 均解码；双向循环；原生取消后返回原链接"
+        },
+        {
+          "name": "方向键与照片手势事件",
+          "pass": false,
+          "detail": "win is not a constructor"
+        },
+        {
+          "name": "14 条视频解码、首条真实播放与停止",
+          "pass": false,
+          "detail": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        {
+          "name": "微信复制成功与失败提示",
+          "pass": false,
+          "detail": "复制失败时没有选中微信号"
+        },
+        {
+          "name": "作品文件失败后重试",
+          "pass": false,
+          "detail": "作品失败提示超时"
+        },
+        {
+          "name": "JSON 读取失败仍可打开精选媒体",
+          "pass": false,
+          "detail": "win is not a constructor"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "checks": [
+        {
+          "name": "登记数量、精选与前四视频顺序",
+          "pass": true,
+          "detail": "25 张照片、14 条视频；首页 6/4；点击前视频请求为 0"
+        },
+        {
+          "name": "25 张照片解码、循环与焦点返回",
+          "pass": true,
+          "detail": "25/25 均解码；双向循环；原生取消后返回原链接"
+        },
+        {
+          "name": "方向键与照片手势事件",
+          "pass": false,
+          "detail": "win is not a constructor"
+        },
+        {
+          "name": "14 条视频解码、首条真实播放与停止",
+          "pass": false,
+          "detail": "play() failed because the user didn't interact with the document first. https://goo.gl/xX8pDD"
+        },
+        {
+          "name": "微信复制成功与失败提示",
+          "pass": false,
+          "detail": "复制失败时没有选中微信号"
+        },
+        {
+          "name": "手机菜单打开、展开、关闭并跳转",
+          "pass": true,
+          "detail": "菜单状态、子菜单、关闭与锚点均通过"
+        },
+        {
+          "name": "作品文件失败后重试",
+          "pass": false,
+          "detail": "作品失败提示超时"
+        },
+        {
+          "name": "JSON 读取失败仍可打开精选媒体",
+          "pass": false,
+          "detail": "win is not a constructor"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

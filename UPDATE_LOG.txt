@@ -81,3 +81,11 @@
 - 修正平板服务/联系段超高、桌面段间距、海报裁切、页脚空白；手机精选作品按 g2m 分两屏，无隐藏。横幅作品使用横图以减少裁切，全部媒体仍可在查看器访问。
 - 新增导航当前段落状态及中文无障碍标签，copy-lint 0 FAIL / 0 WARN。五档原版 layout 已跑，实际段高通过，发现工作网格列线与中文压力测试问题，继续验收。
 
+
+[2026-12-05 08:21 Asia/Shanghai]
+- 修复轮 consistency quick 为 0 FAIL / 8 WARN，原文 evidence/after/consistency-fix.txt；所有精选作品保留，手机两个分组各占一屏。
+- 新增可复用 scripts/verify_interactions.mjs，通过原版 shoot 的单个无窗口浏览器验证真实页面：1440 为 7 PASS / 0 FAIL，390 为 8 PASS / 0 FAIL，结果 evidence/after/interactions.json。初版验证工具的问题与原始失败结果保留为 interactions-first.json，未隐藏。
+- 媒体 25/25 照片解码、14/14 视频有效帧、首条静音播放、循环、焦点返回、手机菜单与503失败重试均通过。方向键/手势为合成事件，剪贴板 API 两分支为模拟；实体手机与实际复制仍需主人复核。
+- 新增原素材/kit/分支完整性检查 scripts/verify_integrity.py：103 副本、13 kit 文件、0 问题；原照片/海报哈希核验 39/39 不变。
+- 中文字体显式接入设备中文无衬线字体；中文 45 字压力测试的两个误报逐项公开豁免，.taste-skill/waivers.json，最终 gate 尚未执行。
+
