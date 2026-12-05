@@ -109,3 +109,9 @@
 - 功能同法复验1440为9 PASS / 0 FAIL、390为10 PASS / 0 FAIL；首页13张副本均真实解码且不放大，证据evidence/after/interactions.json。
 - 原版perf复验SUMMARY index.html: 0 FAIL, 0 WARN  -> PASS；390总传输425.3KiB、1440为778.2KiB，oversized均0、CLS均0，证据evidence/after/perf-cover.txt/json。copy页面和草稿0 FAIL / 0 WARN，完整性0问题。五档与正式GATE仍待。
 
+
+[2026-12-05 19:44 Asia/Shanghai]
+- 原版五档完整consistency（含慢网、320溢出、hover与reduced-motion）返回1 FAIL / 18 WARN，原文evidence/after/consistency-cover.txt，裁图及JSON在.taste-skill/consistency-cover。17项photo-upscale已全部消除；390页脚超高同法复验通过。
+- 保留768按钮button-styles原文FAIL：原版close-type半列按钮336×64，检查器大按钮识别要求宽至少360，误计为44/64两风格；未改kit、检查器或追加waiver。正式gate只测1440/390，最终报告必须区分。
+- 新增390慢网empty-visual WARN：1.6Mbit/s下菜单直跳联系段后1秒照片未绘出，文件35KB。保留该真实慢网边界，不报全场景无空白。其余WARN和正式gate结果将在DELIVERY逐项公开。
+
