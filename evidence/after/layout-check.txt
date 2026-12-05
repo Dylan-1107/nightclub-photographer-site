@@ -1,0 +1,80 @@
+
+1440x900  lines x 80 and 1360, nav 72px, one screen 900px
+  hero 900 tall; h1 72px/1.02, 2 lines, 519x136 at 80,120; lead 20/30, 2 lines, 519 wide; buttons 2 x 44; visual 628x716 at 732,120
+  stress: split h1 at 45 of 45 characters takes 7 lines, hero 900 tall
+  section section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂  y     0  h   900  content 716
+  section #services section.section "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品" y   900  h   900  content 708
+  section #photo-works section.section.g2m "照片作品查看全部照片 ↗"              y  1800  h   900  content 708
+  section #video-works section.section.g2m "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"      y  2700  h   900  content 708
+  section #booking section.section "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想"  y  3600  h   900  content 708
+  edge-right       #photo-works a.frame.frame--photo: ends at x 505.3; the right line is 1360
+  edge-left        #photo-works a.frame.frame--photo: starts at x 934.7; the lines are 80 and the column starts
+  edge-right       #photo-works a.frame.frame--photo: ends at x 505.3; the right line is 1360
+  edge-left        #photo-works a.frame.frame--photo: starts at x 934.7; the lines are 80 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 719; the right line is 1360
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 721; the lines are 80 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 719; the right line is 1360
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 721; the lines are 80 and the column starts
+  hero-lines       section.hero h1: the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 7 lines at 1440, 3 at most
+
+1024x768  lines x 80 and 944, nav 72px, one screen 768px
+  hero 768 tall; h1 59.3215px/1.02, 2 lines, 346x113 at 80,120; lead 18.8186/28.228, 2 lines, 346 wide; buttons 2 x 44; visual 420x584 at 524,120
+  stress: split h1 at 45 of 45 characters takes 8 lines, hero 768 tall
+  section section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂  y     0  h   768  content 584
+  section #services section.section "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品" y   768  h   768  content 576
+  section #photo-works section.section.g2m "照片作品查看全部照片 ↗"              y  1536  h   768  content 576
+  section #video-works section.section.g2m "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"      y  2304  h   768  content 576
+  section #booking section.section "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想"  y  3072  h   768  content 576
+  edge-right       #photo-works a.frame.frame--photo: ends at x 366.7; the right line is 944
+  edge-left        #photo-works a.frame.frame--photo: starts at x 657.3; the lines are 80 and the column starts
+  edge-right       #photo-works a.frame.frame--photo: ends at x 366.7; the right line is 944
+  edge-left        #photo-works a.frame.frame--photo: starts at x 657.3; the lines are 80 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 511; the right line is 944
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 513; the lines are 80 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 511; the right line is 944
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 513; the lines are 80 and the column starts
+
+820x1180  lines x 48 and 772, nav 72px, one screen 1180px
+  hero 1180 tall; h1 53.1036px/1.02, 2 lines, 498x100 at 48,120; lead 18.2352/27.3528, 2 lines, 498 wide; buttons 2 x 44; visual 724x648 at 48,468
+  stress: split h1 at 45 of 45 characters takes 4 lines, hero 1180 tall
+  section section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂  y     0  h  1180  content 996
+  section #services section.section "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品" y  1180  h  1180  content 988
+  section #photo-works section.section.g2m "照片作品查看全部照片 ↗"              y  2360  h  1180  content 988
+  section #video-works section.section.g2m "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"      y  3540  h  1180  content 988
+  section #booking section.section "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想"  y  4720  h  1180  content 988
+  edge-right       #photo-works a.frame.frame--photo: ends at x 288; the right line is 772
+  edge-left        #photo-works a.frame.frame--photo: starts at x 532; the lines are 48 and the column starts
+  edge-right       #photo-works a.frame.frame--photo: ends at x 288; the right line is 772
+  edge-left        #photo-works a.frame.frame--photo: starts at x 532; the lines are 48 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 409; the right line is 772
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 411; the lines are 48 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 409; the right line is 772
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 411; the lines are 48 and the column starts
+
+768x1024  lines x 48 and 720, nav 72px, one screen 1024px
+  hero 1024 tall; h1 51.5186px/1.02, 2 lines, 494x97 at 48,120; lead 18.0865/27.1297, 2 lines, 494 wide; buttons 2 x 44; visual 672x496 at 48,464
+  stress: split h1 at 45 of 45 characters takes 4 lines, hero 1024 tall
+  section section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂  y     0  h  1024  content 840
+  section #services section.section "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品" y  1024  h  1024  content 832
+  section #photo-works section.section.g2m "照片作品查看全部照片 ↗"              y  2048  h  1024  content 832
+  section #video-works section.section.g2m "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"      y  3072  h  1024  content 832
+  section #booking section.section "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想"  y  4096  h  1024  content 832
+  edge-right       #photo-works a.frame.frame--photo: ends at x 270.7; the right line is 720
+  edge-left        #photo-works a.frame.frame--photo: starts at x 497.3; the lines are 48 and the column starts
+  edge-right       #photo-works a.frame.frame--photo: ends at x 270.7; the right line is 720
+  edge-left        #photo-works a.frame.frame--photo: starts at x 497.3; the lines are 48 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 383; the right line is 720
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 385; the lines are 48 and the column starts
+  edge-right       #video-works a.frame.frame--photo "▶": ends at x 383; the right line is 720
+  edge-left        #video-works a.frame.frame--photo "▶": starts at x 385; the lines are 48 and the column starts
+
+390x844  lines x 24 and 366, nav 56px, one screen 844px
+  hero 844 tall; h1 40px/1.02, 2 lines, 342x76 at 24,96; lead 17.0054/25.5081, 2 lines, 342 wide; buttons 2 x 44; visual 342x352 at 24,468
+  stress: split h1 at 45 of 45 characters takes 6 lines, hero 895 tall
+  section section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂  y     0  h   844  content 724
+  section #services section.section "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品" y   844  h   844  content 700
+  section #photo-works section.section.g2m "照片作品查看全部照片 ↗"              y  1688  h  1688  content 1544
+  section #video-works section.section.g2m "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"      y  3376  h  1688  content 1544
+  section #booking section.section "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想"  y  5064  h   844  content 700
+  hero-maxchars    section.hero.hero--split section.hero.hero--split "夜店摄影师梁昌茂 为夜店 酒吧与现场活: with a 45-character h1 (heroes.json maxChars): ends at y 895, past the fold (844): 1.06 screens tall
+  hero-lines       section.hero h1: the check fills the h1 to 45 characters (this hero's maxChars in heroes.json), not the page's own: it takes 6 lines at 390, 3 at most

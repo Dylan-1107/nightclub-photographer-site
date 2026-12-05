@@ -15,7 +15,7 @@ service
 
 - hero，摄影服务与姓名，联系表 01 的真实现场人物摄影，use，1440/平板/390 均 1 屏。
 - services，现场摄影/活动影像回顾/竖屏短视频剪辑，联系表 05 的彩纸现场画面，use，1 屏；picture-develops 用照片从黑白到原色体现现场摄影，使用 kit 原动效。不列价格，因任务禁止编造。
-- photo-works，照片作品，联系表 02、08、13、14、22、24 的 6 张精选照片 wall，work，桌面 1 屏、手机 2 屏；窄屏一列，全部 25 张在查看器里。
+- photo-works，照片作品，联系表 04、09、10、11、16、23 的 6 张横幅精选照片 work grid，work，桌面 1 屏、手机 2 屏；窄屏一列，全部 25 张在查看器里。
 - video-works，视频作品，既有排序前四条视频海报，slot，桌面 1 屏、手机 2 屏；窄屏单列。全部 14 条可切换。
 - booking，微信联系，联系表 19 的真实现场照片，use，1 屏；只讲事实，不承诺档期、地区、费用与回复时间。
 - footer.closing，close-type 与 footer-columns 共用 1 屏，type；导航列与页头一致。
@@ -39,3 +39,5 @@ loadPortfolio(): Promise<{photos:MediaItem[], videos:MediaItem[]}>；mergeVideoM
 Voice：facts-only 为主，借用 freelancer 的直接口语；第一人称只用于自我介绍，标题用具体名词，按钮用动词+对象；不用诗意标语、评价性形容词、反转句、承诺数字或虚构经历。
 
 验收：原规范 copy-lint、consistency、layout check、shoot、perf 与 gate；五档尺寸截图；真实浏览器功能验收；原图哈希与媒体登记完整性；UPDATE_LOG 留档后提交推送本分支；R2 发一封含原始 GATE 行与截图位置的完工信；王姐独立复核。
+
+2026-12-05 08:07 Asia/Shanghai 验证后调整：服务与联系照片填满各自内容窗；平板堆叠时图片占剩余空间，修正 768 超高。照片与视频用规范 work grid 的列间距，手机按 g2m 分成两个整屏组，六张照片/四条视频均保留。海报 contain 保留完整画面；网页副本固定 800 宽避免错误的 cover 尺寸选择。页脚保留 close-type，加入三条实际沟通提示填补无意义空白。

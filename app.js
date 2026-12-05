@@ -3,7 +3,7 @@ const stage = document.querySelector('#viewerStage');
 const count = document.querySelector('#viewerCount');
 const viewerStatus = document.querySelector('#viewerStatus');
 const closeButton = document.querySelector('#closeViewer');
-const PHOTO_SELECTION = [1, 7, 12, 13, 21, 23];
+const PHOTO_SELECTION = [3, 8, 9, 10, 15, 22];
 const WECHAT = 'OuO1511';
 let collection = { photo: [], video: [] };
 let currentKind = null;
@@ -22,19 +22,17 @@ function imageVariant(asset, width) {
 }
 
 function updateGallery(kind, indices) {
-  const links = document.querySelectorAll(`#${kind}Grid > a`);
+  const links = document.querySelectorAll(`[data-gallery="${kind}"] > a`);
   links.forEach((link, position) => {
     const index = indices[position];
     const item = collection[kind][index];
     if (!item) return;
     const image = link.querySelector('img');
-    const variant = imageVariant(item.web, kind === 'photo' ? 400 : 800);
+    const variant = imageVariant(item.web, 800);
     link.dataset.viewIndex = String(index);
     link.href = kind === 'photo' ? imageVariant(item.web, 1280).file : item.file;
     link.setAttribute('aria-label', `${kind === 'photo' ? '查看照片' : '播放视频'} ${index + 1}`);
     image.src = variant.file;
-    image.srcset = item.web.variants.map(version => `${version.file} ${version.width}w`).join(', ');
-    image.sizes = kind === 'photo' ? '(min-width: 640px) 30vw, calc(100vw - 48px)' : '(min-width: 640px) 44vw, calc(100vw - 48px)';
     image.width = variant.width;
     image.height = variant.height;
   });
@@ -172,6 +170,43 @@ async function copyWechat() {
   }
 }
 document.querySelector('#copyWechat').addEventListener('click', copyWechat);
+
+// 当前段落沿用系统的下划线状态，不另加导航动效或滚动控制。
+function trackCurrentSection() {
+  const links = [...document.querySelectorAll('.nav__links > .nav__item > .nav__link')];
+  const targets = links.map(link => document.querySelector(link.getAttribute('href')));
+  const mark = () => {
+    const line = innerHeight * 0.35;
+    const index = targets.findIndex(target => {
+      const rect = target.getBoundingClientRect();
+      return rect.top <= line && rect.bottom > line;
+    });
+    links.forEach((link, position) => {
+      if (position === index) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  let queued = false;
+  addEventListener('scroll', () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; mark(); });
+  }, { passive: true });
+  addEventListener('resize', mark);
+  mark();
+}
+
+function localizeMenu() {
+  const toggle = document.querySelector('.nav__toggle');
+  const label = () => { toggle.setAttribute('aria-label', toggle.getAttribute('aria-expanded') === 'true' ? '关闭导航' : '打开导航'); };
+  new MutationObserver(label).observe(toggle, { attributes: true, attributeFilter: ['aria-expanded'] });
+  label();
+  document.querySelectorAll('.nav__expand').forEach(button => button.setAttribute('aria-label', '展开摄影服务链接'));
+}
+const initializePage = () => { trackCurrentSection(); localizeMenu(); };
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializePage, { once: true });
+else initializePage();
+
 loadPortfolio().catch(error => {
   document.documentElement.dataset.portfolioReady = 'false';
   console.error('作品集读取失败，精选媒体仍可直接打开。', error);

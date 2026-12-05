@@ -1,0 +1,236 @@
+consistency  D:\muse\Orca\nightclub-photographer-site\codex-redesign\index.html
+
+1440x900  7 screens  5 FAIL  8 WARN
+  FAIL card-layout     section#photo-works
+       one layout (.frame--photo) in 3 sections: section#photo-works, section#video-works, section#booking; a card layout at most twice  [1440-05-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#photoGrid
+       6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-06-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#videoGrid  "▶"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1440-08-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL section-gaps    section#services / section#photo-works
+       334px between these sections, +80% against the median 186px  [1440-07-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  FAIL section-gaps    section#booking / footer.footer.closing
+       334px between these sections, +80% against the median 186px  [1440-10-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       animates in when scrolled into view (shrinks from 1.06, unblurs) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-03-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-headline   h1#hero-h  "夜店摄影师 梁昌茂"
+       "夜店摄影师 梁昌茂": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")  [1440-01-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-headline   h1#hero-h  "夜店摄影师 梁昌茂"
+       the h1 has 0 words (2 to 8 read at a glance)  [1440-02-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN photo-set       div#videoGrid > a.frame.frame--photo:nth-of-type(4) > img.frame__img  "media-29-800.webp"
+       10 photographs in more than one look: lightness from 0.19 to 0.59; saturation from 0.26 to 0.61; warm and cool photographs mixed (b* -30 to +10); the odd one out is media-29-800.webp  [1440-09-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN nav-current     header.nav.nav--centre
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1440-04-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN empty-area      footer.footer.closing  "拍摄合作"
+       46% of the section is empty: 320px of empty rows between its content, 1% beside content that covers under half the container, in its 720px of rows (WARN over 35%, FAIL over 50%)  [1440-11-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN skip-link       header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "跳到正文"
+       the first Tab stop is "跳到正文", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "联系摄影师"
+       "联系摄影师" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-12-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+1024x768  7 screens  4 FAIL  4 WARN
+  FAIL card-layout     div#photoGrid
+       6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1024-04-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#videoGrid  "▶"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [1024-05-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL photo-upscale   section#services > div.wrap.grid > figure.develop.span-6 > img  "img: 蓝色舞台灯光下，红色彩纸飞过舞池与观众"
+       media-05-800.webp: 450x300 shown at 420x560, blown up 1.87x  [1024-01-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   section#booking > div.wrap.grid > div.booking-photo.frame > img.frame__img  "img: 夜店舞台、现场观众与举起手的表演者"
+       media-19-800.webp: 450x300 shown at 420x560, blown up 1.87x  [1024-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       animates in when scrolled into view (shrinks from 1.06, unblurs) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-02-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div#videoGrid > a.frame.frame--photo:nth-of-type(4) > img.frame__img  "media-29-800.webp"
+       9 photographs in more than one look: lightness from 0.19 to 0.58; saturation from 0.28 to 0.60; warm and cool photographs mixed (b* -31 to +11); the odd one out is media-29-800.webp  [1024-06-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN nav-current     header.nav.nav--centre
+       the nav stays on screen with 4 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)  [1024-03-nav-current.jpg]
+       fix: mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls
+  WARN action-repeat   header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "联系摄影师"
+       "联系摄影师" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-08-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  7 screens  6 FAIL  3 WARN
+  FAIL card-layout     div#photoGrid
+       6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [820-02-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#videoGrid  "▶"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [820-04-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(1) > img.frame__img  "img: 嘉宾现场视频海报，白色灯光下的人物"
+       media-26-400.webp: 360x202 shown at 361x448, blown up 2.22x  [820-05-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(2) > img.frame__img  "img: 那奇沃夫kkluv现场视频海报"
+       media-27-400.webp: 360x202 shown at 361x448, blown up 2.22x  [820-06-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "img: 嘉宾回顾视频海报，暖色灯光前的人物"
+       media-28-400.webp: 360x202 shown at 361x448, blown up 2.22x  [820-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL empty-area      footer.footer.closing  "拍摄合作"
+       64% of the section is empty: 528px of empty rows between its content, 11% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN section-gaps    section#booking / footer.footer.closing
+       235px between these sections, +26% against the median 187px  [820-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div#photoGrid > a.frame.frame--photo:nth-of-type(1) > img.frame__img  "media-02-400.webp"
+       10 photographs in more than one look: warm and cool photographs mixed (b* -14 to +9); the odd one out is media-02-400.webp  [820-03-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+
+768x1024  8 screens  15 FAIL  2 WARN
+  FAIL card-layout     div#photoGrid
+       6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [768-03-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#videoGrid  "▶"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [768-04-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL button-styles   footer.footer.closing > div.wrap > div.closing__cta.close--type > a.btn.btn--primary  "联系摄影师"
+       one button style (soft, fill #256f82) in 2 heights: 44, 64px ("联系摄影师" 64px, "联系摄影师" 44px)  [768-08-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(1) > img.frame__img  "img: 嘉宾现场视频海报，白色灯光下的人物"
+       media-26-400.webp: 337x190 shown at 335x371, blown up 1.95x  [768-05-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(2) > img.frame__img  "img: 那奇沃夫kkluv现场视频海报"
+       media-27-400.webp: 337x190 shown at 335x371, blown up 1.95x  [768-06-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "img: 嘉宾回顾视频海报，暖色灯光前的人物"
+       media-28-400.webp: 337x190 shown at 335x371, blown up 1.95x  [768-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL empty-area      footer.footer.closing  "拍摄合作"
+       57% of the section is empty: 368px of empty rows between its content, 13% beside content that covers under half the container, in its 832px of rows (WARN over 35%, FAIL over 50%)  [768-09-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div#photoGrid > a.frame.frame--photo:nth-of-type(1) > img.frame__img  "media-02-400.webp"
+       10 photographs in more than one look: warm and cool photographs mixed (b* -16 to +10); the odd one out is media-02-400.webp  [768-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  FAIL section-height  section#services  "现场摄影与视频夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品牌派对 现场摄影"
+       the scene's section is 1135px tall (1.1 screens), 111px over one screen (1024px): every section after the hero is one screen or two, 2px either way; a pinned scene is (hold + 1) screens tall, so write data-big-scene-opts='{"hold": 1}' (two screens) and keep --h on the section (SR-2)  [768-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  section#booking  "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想拍照片还是视频。"
+       the section is 1092px tall (1.1 screens), 68px over one screen (1024px): every section after the hero is one screen or two, 2px either way (SR-2)  [768-rhythm-02-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height  footer.footer.closing  "拍摄合作联系摄影师 梁昌茂夜店摄影师 摄影拍摄服务 照片照片作品 视频视频作品 "
+       the section starts at 5299px, 179px below the screen grid (5 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-03-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#photo-works  "照片作品查看全部照片 ↗"
+       the section starts at 2159px, 111px below the screen grid (2 x 1024px): sections start on whole screens (SR-2)  [768-rhythm-04-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL section-height  section#video-works  "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"
+       the section starts at 3183px, 111px below the screen grid (3 x 1024px): sections start on whole screens (and 1 more like it: "微信联系 微信号 OuO1511 可以先发活动日") (SR-2)  [768-rhythm-05-section-height.jpg]
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section     section#booking  "微信联系 微信号 OuO1511 可以先发活动日期、地点，以及想拍照片还是视频。"
+       the screen at scroll 5120px (stride 5) shows 107px of section 5 and the content of 2 sections, over 24px each beside section 6: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-06-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#photo-works  "照片作品查看全部照片 ↗"
+       the screen at scroll 3072px (stride 3) shows 39px of section 3 beside section 4: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)  [768-rhythm-07-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section     section#video-works  "视频作品播放全部视频 ↗ ▶ ▶ ▶ ▶"
+       the screen at scroll 4096px (stride 4) shows 39px of section 4 beside section 5: a screen shows one section (another may peek 8px, 24px WARN) (and 1 more like it: scroll 2048px) (SR-4)  [768-rhythm-08-one-section.jpg]
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+
+390x844  10 screens  5 FAIL  4 WARN
+  FAIL card-layout     div#photoGrid
+       6 of 6 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-02-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL card-layout     div#videoGrid  "▶"
+       4 of 4 cards drawn one way (one panel, ground, placement and fragment): copies of one card  [390-03-card-layout.jpg]
+       fix: a card layout at most twice on a page: build the other sections another way
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(1) > img.frame__img  "img: 嘉宾现场视频海报，白色灯光下的人物"
+       media-26-400.webp: 342x192 shown at 342x366, blown up 1.90x  [390-04-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(2) > img.frame__img  "img: 那奇沃夫kkluv现场视频海报"
+       media-27-400.webp: 342x192 shown at 342x366, blown up 1.90x  [390-05-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-upscale   div#videoGrid > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "img: 嘉宾回顾视频海报，暖色灯光前的人物"
+       media-28-400.webp: 342x192 shown at 342x366, blown up 1.90x  [390-07-photo-upscale.jpg]
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN section-gaps    section#booking / footer.footer.closing
+       191px between these sections, +26% against the median 152px  [390-08-section-gaps.jpg]
+       fix: use one gap between sections (all within 25% of each other)
+  WARN photo-set       div#videoGrid > a.frame.frame--photo:nth-of-type(2) > img.frame__img  "media-27-400.webp"
+       8 photographs in more than one look: lightness from 0.15 to 0.59; saturation from 0.25 to 0.59; warm and cool photographs mixed (b* -17 to +10); the odd one out is media-27-400.webp  [390-06-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN empty-visual    img (media-19-800.webp)  "media-19-800.webp"
+       on a phone over a slow mobile line (1.6 Mbit/s) the frame of media-19-800.webp is still empty 1 s after a tap on "竖屏短视频剪辑通过微信沟通拍摄需求" in the menu brings it on screen  [390-slow-01-empty-visual.jpg]
+       fix: serve the photograph at the size it is drawn (srcset and sizes: an 800px file for the phone), load it before it is reached (no loading=lazy on the next screen), or give the frame a blurred still of it
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  WARN empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            FAIL card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              PASS copy-headings          PASS copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            FAIL section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  FAIL photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            WARN nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            FAIL section-height         
+  PASS section-air            FAIL one-section            PASS one-heading            
+  PASS container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           FAIL empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  35 FAIL  21 WARN  (crops and report.json in D:\muse\Orca\nightclub-photographer-site\codex-redesign\.taste-skill\consistency)

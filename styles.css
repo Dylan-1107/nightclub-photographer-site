@@ -8,25 +8,32 @@
 }
 
 /* in-page-service 的照片容器；动效完全由原版 moment 驱动。 */
-.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: var(--ly-fit); }
 .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.booking-photo { height: min(560px, var(--ly-fit)); }
+.booking-photo { margin: 0; height: var(--ly-fit); overflow: hidden; border-radius: var(--r-lg); }
+.booking-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-/* 作品墙是规范允许的独立照片网格；所有缩略图都指向网页副本。 */
-.wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 2px; }
-.wall > .frame { min-height: 0; border: 0; border-radius: 0; }
-.wall .frame__img { object-position: 50% 38%; }
-.wall--film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.wall--film .frame__img { object-position: center; }
+/* 服务页的作品网格沿用列间距；手机用两个整屏分组，所有精选作品都保留。 */
+main > .section > .wrap.portfolio-wrap { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); }
+.gallery-group { display: contents; }
+.work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); gap: var(--gutter); min-height: 0; }
+.work-grid > .frame { min-height: 0; }
+.work-grid .frame__img { object-position: center; }
+.work-grid--film { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-grid--film .frame__img { object-fit: contain; }
 .play-control { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: var(--btn-h); height: var(--btn-h); border-radius: var(--r-btn); background: var(--bg); color: var(--ink); }
 
 @media (max-width: 1023px) {
-  .develop, .booking-photo { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); }
-  .wall { min-height: 640px; }
+  .section > .wrap.split-fill { display: flex; flex-direction: column; gap: var(--s-6); }
+  .split-fill > :first-child { flex: none; }
+  .split-fill > :is(.develop, .booking-photo) { flex: 1 1 0; height: auto; min-height: 200px; width: 100%; }
 }
 @media (max-width: 639px) {
-  .wall { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(6, minmax(180px, 1fr)); }
-  .wall--film { grid-template-rows: repeat(4, minmax(200px, 1fr)); }
+  main > .section.g2m > .wrap.portfolio-wrap { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); row-gap: calc(var(--padt) + var(--padb) + var(--bar)); }
+  .gallery-group { display: flex; flex-direction: column; min-height: 0; }
+  .gallery-group > .work-grid { flex: 1 1 0; }
+  .work-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(3, minmax(0, 1fr)); }
+  .work-grid--film { grid-template-rows: repeat(2, minmax(0, 1fr)); }
 }
 
 /* 作品查看器只承载媒体；控制按钮沿用同一系统。 */
