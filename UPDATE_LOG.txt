@@ -122,3 +122,9 @@
 - 已亲看新的1024/768首屏与服务、照片、视频、联系分段及整图，390八个tile逐张查看，1440/820整图和1440服务/页脚分段已查看：文字未溢出遮挡，图片均绘出，海报contain完整保留；平板三列照片沿用现有裁切。慢网WARN与768按钮FAIL继续公开。
 - 接下来运行第一次正式gate；build.json预算3轮，尚未用轮，不重置。
 
+
+[2026-12-05 19:58 Asia/Shanghai]
+- 唯一一次正式gate调用返回GATE: PASS，原文evidence/after/gate-round-1.txt；原预算3，未重置。工具直接PASS时自记round:0、max:3，status:pass，自动改名build.done.json，全部状态原样留存。两条既有hero-lines/hero-maxchars精确waiver匹配；6条非阻塞WARN。
+- 创建docs/DELIVERY.md：收录完整GATE stdout、五档保留768按钮1 FAIL与18 WARN、全部历史FAIL分类和原始证据、两条waiver、截图绝对路径、功能边界、假设与待补清单。独立验收仍由王姐进行。
+- 最后只读核验：39/39照片海报来源哈希一致；25/14登记、103网页副本、13 kit、授权分支0问题。证据evidence/asset-verification.json、evidence/after/integrity.json（19:52）。页面data-assumed为0。待提交推送并核验远端后发送一次R2交卷信。
+
