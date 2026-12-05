@@ -1,6 +1,6 @@
 GATE: PASS
 
-交付时间：2026-12-05 19:58 Asia/Shanghai。执行端：Codex。状态：剩余工作已交卷，等待王姐独立复核；本报告不代替验收结论。
+交付时间：2026-12-05 20:05 Asia/Shanghai。执行端：Codex。状态：页面剩余修复与核验已交卷，R2 发信失败，等待王姐独立复核；本报告不代替验收结论。
 
 分支：`Dylan-1107/codex-redesign`。页面实现提交：`7ae6a7b`；截图与亲看记录提交：`bb9ba2c`。交付文档、原始 gate 结果和发信回执随后提交到同一分支，最终提交以该分支 HEAD 为准。没有操作或合并 main。
 
@@ -136,7 +136,9 @@ checker 的 assumed 为 PASS；页面 `data-assumed` 为 0。事实仅使用现�
 
 **交卷与通知**
 
-先将本交付文档、截图和原始结果提交推送，核验远端一致后，按 `D:\muse\zcode-letters\LETTER.md` 走 R2 发一封完工信；发送结果另存 `evidence/after/letter-receipt.txt`，再提交同一分支。王姐独立复核前不标为最终验收通过。
+**发信失败。** 已先将交付文档、截图、原始结果和核对工具提交推送，发信前核验本地与远端均为 `2a0a16520914df9cf5a5f160a9713853c8dfff9e`、工作树干净。随后使用 `D:\muse\zcode-letters\notify.cmd`，任务“夜店摄影师作品集站 tasteskill 2.5.1 重构”、状态 `done` 发送；首次失败后按说明原样重试一次，两次均退出 1，均为 `UnicodeEncodeError: 'ascii' codec can't encode characters in position 57-65: ordinal not in range(128)`。失败发生在工具的 HTTP 请求字符串 ASCII 编码阶段，没有收到 `letter sent: … (HTTP 200)`，未确认送达。
+
+两次原始输出保存在 [letter-receipt.txt](../evidence/after/letter-receipt.txt)；未送达的完整正文在 [letter-body.txt](../evidence/after/letter-body.txt)，含分支、交付提交、GATE 原文结论、两张绝对截图路径、假设/待补素材和检查边界。信箱 [LETTER.md](D:/muse/zcode-letters/LETTER.md) 明确要求：“发送失败：原样重试一次。还失败，就在交卷回复里标「发信失败」并照常交付，不要改脚本、不要找别的发送路径。”因此停止重试，未改信箱工具、凭据或发送通道。该发送故障与页面 gate 结果分开记录，王姐尚未独立验收。
 
 发信前与收尾提交后复用 `scripts/verify_remote.ps1`；核对 JSON 留在 `.taste-skill/tmp/remote-before-letter.json` 和 `.taste-skill/tmp/remote-final.json`。这些本地读数按项目既有规则忽略，避免将核对自身制造为新的脏工作树；报告中的完整提交号可直接与 GitHub 分支核对。
 

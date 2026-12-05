@@ -132,3 +132,8 @@
 [2026-12-05 20:03 Asia/Shanghai]
 - 将发信前和收尾提交后的远端核对封装为复用工具 scripts/verify_remote.ps1；只读检查授权分支、HEAD与origin对应分支一致及工作树干净，结果写入项目既有忽略目录 .taste-skill/tmp。用法和设计已补入 docs/REDESIGN_PLAN.md、docs/DELIVERY.md。
 - PowerShell语法检查通过；实际远端核验需本批提交推送后执行，成功证据将保存为 .taste-skill/tmp/remote-before-letter.json 与 remote-final.json。页面、原素材、kit、检查器和GATE记录未改，未重复运行正式gate。
+
+[2026-12-05 20:05 Asia/Shanghai]
+- 复用 scripts/verify_remote.ps1 实际核验通过：本地HEAD与GitHub授权分支均为2a0a16520914df9cf5a5f160a9713853c8dfff9e，工作树干净；发信前读数 .taste-skill/tmp/remote-before-letter.json（20:03:38 +08:00）。
+- 按R2说明发送唯一交卷信，首次失败后原样重试一次；两次均退出1，UnicodeEncodeError：HTTP请求字符串不能编码为ASCII。没有HTTP 200成功回执，不报已发。按 D:/muse/zcode-letters/LETTER.md 停止重试，未改信箱目录或换通道。
+- 两次原始输出保存在 evidence/after/letter-receipt.txt，未送达完整正文保存在 evidence/after/letter-body.txt；docs/DELIVERY.md 已如实更新发信失败、发信前提交号及远端核对结果。页面GATE仍为PASS，五档仍保留1 FAIL/18 WARN和2条精确waiver，王姐尚未独立复核。此批仅归档，提交推送后再次用同一工具核对远端。
