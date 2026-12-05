@@ -1,143 +1,366 @@
 <!doctype html>
-<html lang="zh-CN">
+<!-- type: service
+     deal: hero photo, nav nav-split, close close-photo, footer footer-visit, rhythm space, buttons arrow, mark arc
+     moments: picture-develops (work-photos) -->
+<html lang="zh-CN" data-type="service" data-radius="soft" data-buttons="arrow" data-motion>
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>视觉作品集</title>
-  <meta name="description" content="梁昌茂｜夜店摄影师个人展示网站，展示高级夜场视觉、现场拍摄、剪辑回顾与竖屏短视频作品。" />
-  <meta name="theme-color" content="#07070b" />
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>梁昌茂：拍深圳夜店与活动现场的摄影师</title>
+<meta name="description" content="深圳夜店摄影师梁昌茂的作品集，夜店现场摄影、嘉宾驻场、品牌派对与竖屏回顾片。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="梁昌茂：拍深圳夜店与活动现场的摄影师">
+<meta property="og:description" content="深圳夜店摄影师梁昌茂的作品集，夜店现场摄影、嘉宾驻场、品牌派对与竖屏回顾片。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#dfdedb">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="kit/system.css">
+<link rel="stylesheet" href="kit/ui/cards.css">
+<link rel="stylesheet" href="kit/motion/motion.css">
+<link rel="stylesheet" href="kit/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="kit/layout/layout.css">
+<link rel="stylesheet" href="kit/icons/icon.css">
+<style>
+:root {
+  --p-bg: #dfdedb; --p-surface: #d3d2ce; --p-ink: #26251e; --p-muted: #5a5850;
+  --p-accent: #2456d6; --p-accent-ink: #ffffff; --p-action: #2456d6; --p-action-ink: #ffffff;
+  --p-inv-bg: #26251e; --p-inv-surface: #313029; --p-inv-ink: #dfdedb; --p-inv-muted: #9e9d99;
+  --p-inv-accent: #dfdedb; --p-inv-accent-ink: #26251e; --p-inv-action: #dfdedb; --p-inv-action-ink: #26251e;
+  --font-display: "Work Sans", system-ui, sans-serif;
+  --font-text: "Work Sans", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+</style>
+<style>
+  /* picture-develops: the section's one photograph, on the split's right column, as tall as the text beside it */
+  .develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(560px, var(--ly-fit)); }
+  .develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) { .develop { height: auto; aspect-ratio: 16 / 10; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+  /* the photo grid: one ratio a row, on the grid's lines */
+  #work-photos .ph { margin: 0; --ratio: 150%; }
+  @media (min-width: 640px) and (max-width: 1023px) { #work-photos .ph { grid-column: auto / span 4; --ratio: 85%; } }
+  @media (max-width: 639px) { #work-photos .ph { grid-column: auto / span 6; --ratio: 90%; } }
+  /* the video grids on a tablet: the two wide films full width at a shorter crop, the four vertical films three-up and one */
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #work-videos .gv-land .tile { grid-column: 1 / -1; }
+    #work-videos .gv-land .tile__media { aspect-ratio: 21 / 10; }
+    #work-videos .gv-vert .tile { grid-column: auto / span 4; }
+    #work-videos .group { gap: var(--s-5); }
+  }
+  #booking .form { gap: var(--s-5); row-gap: var(--s-6); }
+  #booking .field :is(input) { padding-block: var(--s-4); }
+  #booking .field textarea { min-height: 150px; }
+  /* the booking photograph under the facts: a wide picture on a desktop, a letterbox strip on a tablet */
+  .book-photo { margin: var(--s-6) 0 0; border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 3 / 2; }
+  .book-photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 640px) and (max-width: 1023px) { .book-photo { aspect-ratio: 9 / 2; } }
+  @media (max-width: 639px) { #services .frame__img { object-position: 50% 22%; } }
+  /* on a phone the booking picture goes square and the note field taller, so the section fills its two screens */
+  @media (max-width: 639px) {
+    .book-photo { aspect-ratio: 1 / 1; }
+    #booking .field textarea { min-height: 230px; }
+    #work-videos > .wrap { row-gap: calc(var(--padt) + var(--padb) + var(--bar) + 76px); }
+    #work-videos .gv-land .tile__media { aspect-ratio: 16 / 10; }
+    #work-videos .gv-vert .tile__media { aspect-ratio: 9 / 18; }
+  }
+  /* the about photograph: its crop at each width, and air above it when the split stacks */
+  #about .frame { --ratio: 100%; }
+  @media (min-width: 640px) and (max-width: 1023px) { #about .frame { --ratio: 40%; margin-top: var(--s-7); } }
+  @media (max-width: 639px) { #about .frame { --ratio: 58%; margin-top: var(--s-7); } }
+  /* on a phone the peek preview and the steps photograph take a set height instead of filling the split */
+  @media (max-width: 639px) {
+    #services .frame, #steps .frame { flex: none; aspect-ratio: 5 / 2; min-height: 0; }
+  }
+  /* on a desktop the vertical films stretch to their screen, the way the split's photograph fills its column */
+  @media (min-width: 1024px) {
+    #work-videos .gv-vert { grid-template-rows: minmax(0, 1fr); }
+    #work-videos .gv-vert .tile { grid-template-rows: minmax(0, 1fr) auto; align-content: stretch; }
+    #work-videos .gv-vert .tile__media { aspect-ratio: auto; height: 100%; }
+  }
+  /* videos sit in their tiles like photographs do */
+  .tile__media > video { width: 100%; height: 100%; object-fit: cover; }
+  .wx-big { font: 400 var(--t-h2)/1.15 var(--font-display); letter-spacing: var(--display-tracking); }
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="kit/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="kit/moments/moments.js">
+<link rel="modulepreload" href="kit/moments/lib.js">
+<link rel="modulepreload" href="kit/moments/picture-develops/moment.js">
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-grid"></div>
-
-  <header class="site-header">
-    <div class="container nav">
-      <div class="brand">LIANG CHANGMAO</div>
-      <nav>
-        <a href="#categories">分类</a>
-        <a href="#video-works">视频</a>
-        <a href="#photo-works">照片</a>
-        <a href="#about">关于我 / 联系</a>
-      </nav>
+<header class="nav nav--split">
+  <a class="skip-link" href="#top">跳到正文</a>
+  <div class="wrap nav__bar">
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>梁昌茂</a>
+    <nav class="nav__links" aria-label="主导航">
+      <div class="nav__item">
+        <a class="nav__link" href="#services">服务 <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <a class="menu-card span-3" href="#svc-night">
+              <div class="panel"><img class="frame__img" src="assets/web/nav-1.jpg" width="240" height="160" alt="舞台上的舞者和飘落的纸屑" loading="lazy"></div>
+              <span class="t-card">夜店现场摄影</span>
+              <span class="t-small muted">整场跟拍，人物和气氛一起收</span>
+            </a>
+            <a class="menu-card span-3" href="#svc-guest">
+              <div class="panel"><img class="frame__img" src="assets/web/nav-2.jpg" width="240" height="160" alt="两位客人和兔子玩偶在蓝光里合影" loading="lazy"></div>
+              <span class="t-card">嘉宾驻场拍摄</span>
+              <span class="t-small muted">从出场跟拍到谢幕</span>
+            </a>
+            <a class="menu-card span-3" href="#svc-brand">
+              <div class="panel"><img class="frame__img" src="assets/web/nav-3.jpg" width="240" height="360" alt="红色灯光下坐满客人的全场" loading="lazy"></div>
+              <span class="t-card">品牌派对与活动</span>
+              <span class="t-small muted">品牌露出和现场氛围兼顾</span>
+            </a>
+            <a class="menu-card span-3" href="#svc-video">
+              <div class="panel"><img class="frame__img" src="assets/web/nav-4.jpg" width="240" height="360" alt="蓝紫色灯光里的舞者特写" loading="lazy"></div>
+              <span class="t-card">竖屏短视频</span>
+              <span class="t-small muted">把现场剪成竖屏回顾片</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#work-photos">照片</a></div>
+      <div class="nav__item"><a class="nav__link" href="#work-videos">视频</a></div>
+      <div class="nav__item"><a class="nav__link" href="#steps">流程</a></div>
+      <div class="nav__item"><a class="nav__link" href="#about">关于</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="btn btn--primary" href="#booking">谈合作</a>
     </div>
-  </header>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="菜单"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
 
-  <main>
-    <section class="hero container">
-      <div class="hero-copy">
-        <p class="eyebrow">Nightclub Photographer · Visual Storytelling</p>
-        <h1>让每一个夜晚，<br>都更值得被记住。</h1>
-        <p class="hero-text">
-          专注夜店现场摄影、活动影像回顾与高质感短视频剪辑。
-          不只是记录热闹，更在意光影层次、人物状态和现场气氛，让每一次出片都更接近成熟、利落、有辨识度的品牌视觉。
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#categories">查看分类</a>
-          <a class="btn btn-secondary" href="#about">立即合作</a>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="left" aria-labelledby="hero-h">
+    <img class="hero__bg" src="assets/web/hero.jpg" srcset="assets/web/hero-768.jpg 768w, assets/web/hero-1280.jpg 1280w, assets/web/hero.jpg 1920w" sizes="100vw" width="1920" height="1280" alt="酒吧舞台上，一排舞者在红色激光和白色光束中表演" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
+        <h1 id="hero-h">拍深圳夜店现场的摄影师</h1>
+        <p class="hero__lead">常驻酒吧「24」，拍嘉宾驻场、品牌派对和活动现场。出照片，也交竖屏回顾片。</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#booking">谈合作</a><a class="btn btn--secondary" href="#work-photos">看作品</a></div>
+      </div>
+      <dl class="hero__facts">
+        <div><dt>驻场</dt><dd>深圳 · 酒吧「24」</dd></div>
+        <div><dt>照片</dt><dd>25 张精选</dd></div>
+        <div><dt>视频</dt><dd>14 条现场片</dd></div>
+        <div><dt>时间</dt><dd>每晚 18:30–02:00</dd></div>
+      </dl>
+    </div></div>
+  </section>
+
+  <section class="section" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="services-h">我拍什么</h2></div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li id="svc-night" data-peek-to="svc-night" tabindex="0"><span class="rows__name">夜店现场摄影</span><p>整场跟拍，人物状态、灯光和台面气氛一起收。</p></li>
+          <li id="svc-guest" data-peek-to="svc-guest" tabindex="0"><span class="rows__name">嘉宾驻场拍摄</span><p>嘉宾出场到谢幕全程跟拍，舞台照和现场反应都有。</p></li>
+          <li id="svc-brand" data-peek-to="svc-brand" tabindex="0"><span class="rows__name">品牌派对与活动</span><p>品牌露出和现场氛围兼顾，拍完能直接用于后续宣传。</p></li>
+          <li id="svc-video" data-peek-to="svc-video" tabindex="0"><span class="rows__name">竖屏短视频</span><p>把现场素材剪成竖屏回顾片，节奏和音乐都按现场来。</p></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="assets/web/peek-1.jpg" srcset="assets/web/peek-1.jpg 656w, assets/web/peek-1-hd.jpg 1200w" sizes="(max-width: 639px) 342px, 628px" width="656" height="800" alt="客人和玩偶在人群里互动，粉蓝灯光扫过全场" loading="lazy">
+          <img class="frame__img" src="assets/web/peek-2.jpg" srcset="assets/web/peek-2.jpg 820w, assets/web/peek-2-hd.jpg 1200w" sizes="(max-width: 639px) 342px, 628px" width="820" height="1000" alt="紫色灯光里，舞台上的嘉宾舞者" loading="lazy">
+          <img class="frame__img" src="assets/web/peek-3.jpg" srcset="assets/web/peek-3.jpg 656w, assets/web/peek-3-hd.jpg 1200w" sizes="(max-width: 639px) 342px, 628px" width="656" height="800" alt="两位客人和兔子玩偶在蓝光里合影" loading="lazy">
+          <img class="frame__img" src="assets/web/peek-4.jpg" srcset="assets/web/peek-4.jpg 656w, assets/web/peek-4-hd.jpg 1200w" sizes="(max-width: 639px) 342px, 628px" width="656" height="800" alt="嘉宾在舞台上表演的视频画面" loading="lazy">
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="section container" id="categories">
-      <div class="section-head compact">
-        <div>
-          <p class="eyebrow">Categories</p>
-          <h2>作品分类</h2>
-        </div>
-      </div>
-      <div class="category-grid simple-two nav-categories">
-        <a class="category-card active link-card featured-card video-cover" href="#video-works">
-          <div class="cover-overlay"></div>
-          <div class="cover-content">
-            <span class="category-tag">VIDEO</span>
-            <h3>视频作品</h3>
-            <p>现场回顾、嘉宾驻场、活动混剪与夜场氛围短片，集中呈现节奏感和现场冲击力。</p>
-            <span class="cover-cta">进入视频作品区 →</span>
+  <section class="section g2" id="work-photos" style="--hm: 2" aria-labelledby="photos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="grid grid--top">
+          <div class="span-6">
+            <div class="section-head">
+              <h2 id="photos-h">照片作品</h2>
+              <p>都是在「24」的现场拍的，没摆拍。</p>
+            </div>
           </div>
-        </a>
-        <a class="category-card muted link-card featured-card photo-cover" href="#photo-works">
-          <div class="cover-overlay"></div>
-          <div class="cover-content">
-            <span class="category-tag">PHOTO</span>
-            <h3>照片作品</h3>
-            <p>夜场氛围、人像状态、现场抓拍与高质感定格，突出光影、情绪与人物瞬间。</p>
-            <span class="cover-cta">进入照片作品区 →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <section class="section container" id="about">
-      <div class="about-card">
-        <div>
-          <p class="eyebrow">About & Contact</p>
-          <h2>关于我</h2>
-        </div>
-        <p>
-          我是一名夜店摄影师，擅长在复杂灯光和高密度人群环境中捕捉最有氛围感的瞬间，
-          并通过后期剪辑把现场情绪、节奏与品牌调性统一到一个高级、利落、可传播的视觉表达里。
-        </p>
-        <div class="about-highlights">
-          <div class="highlight-item">
-            <span class="highlight-label">服务方向</span>
-            <p>夜店 / 酒吧 / 嘉宾驻场 / 活动现场 / 品牌派对</p>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-label">内容类型</span>
-            <p>现场回顾片 / 竖屏短视频 / 氛围混剪 / 活动主视觉视频</p>
-          </div>
-          <div class="highlight-item">
-            <span class="highlight-label">视觉关键词</span>
-            <p>高级夜店风 / 冷色灯光 / 强节奏 / 人物状态 / 氛围感</p>
-          </div>
-        </div>
-        <div class="contact-pills">
-          <span>微信：OuO1511</span>
+          <figure class="develop span-6 start-7" data-moment="picture-develops"><img src="assets/web/develops.jpg" srcset="assets/web/develops-640.jpg 640w, assets/web/develops.jpg 1200w" sizes="(max-width: 1023px) 100vw, 628px" width="1200" height="1800" alt="红色光束前，站在 DJ 台后的舞者" loading="lazy"></figure>
         </div>
       </div>
-    </section>
-
-    <section class="section container" id="video-works">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Video Works</p>
-          <h2>视频作品</h2>
-        </div>
-        <p class="section-subtitle">夜场回顾、嘉宾驻场与氛围混剪集中展示，点击即可播放查看。</p>
+      <div class="group">
+      <div class="grid">
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-00.jpg" srcset="assets/web/grid-00-400.jpg 400w, assets/web/grid-00.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1499" alt="红色灯光下举起双手的表演者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-01.jpg" srcset="assets/web/grid-01-400.jpg 400w, assets/web/grid-01.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1500" alt="紫色烟雾里侧身起舞的舞者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-06.jpg" srcset="assets/web/grid-06-400.jpg 400w, assets/web/grid-06.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1500" alt="粉紫灯光下回头的猫耳舞者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-07.jpg" srcset="assets/web/grid-07-400.jpg 400w, assets/web/grid-07.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1500" alt="蓝红灯光里伸展手臂的舞者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-13.jpg" srcset="assets/web/grid-13-400.jpg 400w, assets/web/grid-13.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1500" alt="两位客人在红色灯光下合影" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-14.jpg" srcset="assets/web/grid-14-400.jpg 400w, assets/web/grid-14.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1500" alt="掀开蓝色布帘出场的舞者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-15.jpg" srcset="assets/web/grid-15-400.jpg 400w, assets/web/grid-15.jpg 386w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="386" height="666" alt="蓝色灯光下站在台前的舞者" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-18.jpg" srcset="assets/web/grid-18-400.jpg 400w, assets/web/grid-18.jpg 386w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="386" height="666" alt="舞台全景：舞者和身后的大屏光影" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-19.jpg" srcset="assets/web/grid-19-400.jpg 400w, assets/web/grid-19.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1497" alt="人群里的客人近景，银色长发" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-22.jpg" srcset="assets/web/grid-22-400.jpg 400w, assets/web/grid-22.jpg 386w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="386" height="666" alt="红色灯光下坐满客人的全场" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-23.jpg" srcset="assets/web/grid-23-400.jpg 400w, assets/web/grid-23.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1497" alt="站在桌边看向镜头的客人" loading="lazy"></figure>
+        <figure class="frame frame--photo ph span-2"><img class="frame__img" src="assets/web/grid-24.jpg" srcset="assets/web/grid-24-400.jpg 400w, assets/web/grid-24.jpg 1000w" sizes="(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 190px" width="1000" height="1497" alt="舞池里的客人，灯光从身后扫过" loading="lazy"></figure>
       </div>
-      <div id="videoGrid" class="portfolio-masonry video-masonry"></div>
-    </section>
-
-    <section class="section container" id="photo-works">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Photo Works</p>
-          <h2>照片作品</h2>
-        </div>
-        <p class="section-subtitle">现场氛围、人像状态与关键瞬间集中陈列，点击可放大并滑动查看下一张。</p>
       </div>
-      <div id="photoGrid" class="portfolio-masonry"></div>
-    </section>
+    </div>
+  </section>
 
-  </main>
+  <section class="section g2" id="work-videos" style="--hm: 2" aria-labelledby="videos-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="videos-h">视频作品</h2>
+          <p>竖屏回顾片，点开就能播。</p>
+        </div>
+        <div class="grid gv-land">
+          <div class="tile span-6">
+            <div class="tile__media" style="--tile-ratio: 16 / 9"><video controls preload="none" poster="assets/web/poster-v14.jpg" src="assets/videos_compressed/v14.mp4" aria-label="2026 年 3 月 21 日嘉宾现场回顾片"></video></div>
+          </div>
+          <div class="tile span-6">
+            <div class="tile__media" style="--tile-ratio: 16 / 9"><video controls preload="none" poster="assets/web/poster-v01.jpg" src="assets/videos_compressed/v01.mp4" aria-label="那奇沃夫 kkluv 嘉宾现场回顾片"></video></div>
+          </div>
+        </div>
+      </div>
+      <div class="group">
+      <div class="grid gv-vert">
+        <div class="tile span-3">
+          <div class="tile__media" style="--tile-ratio: 9 / 16"><video controls preload="none" poster="assets/web/poster-v07.jpg" src="assets/videos_compressed/v07.mp4" aria-label="2026 年 3 月 14 日嘉宾回顾片"></video></div>
+        </div>
+        <div class="tile span-3">
+          <div class="tile__media" style="--tile-ratio: 9 / 16"><video controls preload="none" poster="assets/web/poster-v03.jpg" src="assets/videos_compressed/v03.mp4" aria-label="下角说唱之神现场回顾片"></video></div>
+        </div>
+        <div class="tile span-3">
+          <div class="tile__media" style="--tile-ratio: 9 / 16"><video controls preload="none" poster="assets/web/poster-v09.jpg" src="assets/videos_compressed/v09.mp4" aria-label="嘉宾现场竖屏回顾片"></video></div>
+        </div>
+        <div class="tile span-3">
+          <div class="tile__media" style="--tile-ratio: 9 / 16"><video controls preload="none" poster="assets/web/poster-v02.jpg" src="assets/videos_compressed/v02.mp4" aria-label="嘉宾现场竖屏回顾片"></video></div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
 
-  <button class="back-to-top" id="backToTop" aria-label="回到顶部">↑</button>
+  <section class="section" id="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <div class="section-head"><h2 id="steps-h">合作怎么走</h2></div>
+      <div class="grid grid--top fill">
+        <ol class="rows span-6">
+          <li><span class="rows__name">1 先聊活动</span><p>把日期、场地和想要的感觉说清楚。</p></li>
+          <li><span class="rows__name">2 到场拍摄</span><p>按活动节奏跟拍，不打断现场。</p></li>
+          <li><span class="rows__name">3 选片精修</span><p>从当晚素材里挑出最好的，修到能直接发。</p></li>
+          <li><span class="rows__name">4 成片交付</span><p>照片和回顾片一起交，拿去就能用。</p></li>
+        </ol>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" src="assets/web/steps.jpg" srcset="assets/web/steps-480.jpg 480w, assets/web/steps.jpg 1000w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 100vw, 628px" width="1000" height="1497" alt="嘉宾在蓝紫色灯光里表演" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
 
-  <div class="lightbox hidden" id="lightbox">
-    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-    <button class="lightbox-close" id="closeLightbox" aria-label="关闭">×</button>
-    <div class="lightbox-inner">
-      <video id="lightboxVideo" controls playsinline preload="metadata"></video>
-      <div class="lightbox-meta">
-        <h3 id="lightboxTitle"></h3>
-        <p id="lightboxInfo"></p>
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-6">
+          <div class="section-head"><h2 id="about-h">关于我</h2></div>
+          <p>我叫梁昌茂，是深圳的夜店摄影师。常驻酒吧「24」，在复杂灯光和高密度人群里抓人物状态和现场气氛，再把当晚的情绪剪进竖屏回顾片里。照片和视频都出自同一双手，风格不会打架。</p>
+          <div class="stack-4" style="margin-top: var(--s-7)">
+            <p class="t-label muted">微信</p>
+            <p class="wx-big">OuO1511</p>
+            <div class="btn-row"><a class="btn btn--primary" href="#booking">谈合作<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
+          </div>
+        </div>
+        <div class="frame frame--photo span-6 start-7">
+          <img class="frame__img" src="assets/web/about.jpg" srcset="assets/web/about-480.jpg 480w, assets/web/about-640.jpg 640w, assets/web/about.jpg 1000w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 100vw, 628px" width="1000" height="1177" alt="舞台上纸屑飞舞，台下站满客人" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="booking" style="--hm: 2" aria-labelledby="booking-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5">
+          <div class="section-head">
+            <h2 id="booking-h">预约拍摄</h2>
+            <p>把活动信息填下来，或者直接加微信 OuO1511。</p>
+          </div>
+          <ul class="rows">
+            <li><span class="rows__name">驻场</span><span class="rows__value">深圳 · 酒吧「24」</span></li>
+            <li><span class="rows__name">时间</span><span class="rows__value">每晚 18:30–02:00</span></li>
+            <li><span class="rows__name">内容</span><span class="rows__value">照片与竖屏回顾片</span></li>
+          </ul>
+          <figure class="book-photo">
+            <img src="assets/web/booking.jpg" srcset="assets/web/booking-480.jpg 480w, assets/web/booking.jpg 1000w" sizes="(max-width: 639px) 342px, (max-width: 1023px) 100vw, 519px" width="1000" height="1497" alt="灯光下看向镜头的客人近景" loading="lazy">
+          </figure>
+        </div>
+        <div class="span-6 start-7">
+          <form class="form" action="mailto:hello@liangchangmao.example" method="post" enctype="text/plain" data-endpoint="" data-sent="预约已经发出，我看到后会回你。" novalidate>
+            <div class="field"><label for="f-name">称呼</label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-err">
+              <p class="field__error" id="f-name-err" hidden>把称呼写下来，我才知道怎么称呼你。</p></div>
+            <div class="field"><label for="f-contact">联系方式（微信或电话）</label>
+              <input id="f-contact" name="contact" type="text" autocomplete="tel" required aria-describedby="f-contact-err">
+              <p class="field__error" id="f-contact-err" hidden>留一个微信或电话，我才找得到你。</p></div>
+            <div class="field"><label for="f-date">活动日期</label>
+              <input id="f-date" name="date" type="text" autocomplete="off" required aria-describedby="f-date-err">
+              <p class="field__error" id="f-date-err" hidden>写一下活动是哪一天。</p></div>
+            <div class="field"><label for="f-type">活动类型</label>
+              <input id="f-type" name="type" type="text" autocomplete="off" required aria-describedby="f-type-err">
+              <p class="field__error" id="f-type-err" hidden>写一下是什么活动，比如嘉宾驻场、品牌派对。</p></div>
+            <div class="field field--full"><label for="f-note">想说的话</label>
+              <textarea id="f-note" name="note" rows="5"></textarea></div>
+            <div class="btn-row"><button class="btn btn--primary" type="submit">发出预约</button></div>
+            <p class="form__status" role="status" data-form-status></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing footer--visit" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--photo">
+      <div class="section-head--split">
+        <div><h2 id="close-h">下一场活动，找我拍。</h2></div>
+        <a class="btn btn--primary" href="#booking">谈合作<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <div class="close__media"><img src="assets/web/close.jpg" srcset="assets/web/close-512.jpg 512w, assets/web/close-1024.jpg 1024w, assets/web/close.jpg 1600w" sizes="(max-width: 639px) 400px, 100vw" width="1600" height="1066" alt="纸屑飞满全场，蓝色灯光下的人群" loading="lazy"></div>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-6 stack-4">
+          <address class="footer__address">深圳 · 酒吧「24」</address>
+        </div>
+        <div class="span-6 start-7 stack-4">
+          <h3>驻场时间</h3>
+          <p>每晚 18:30–02:00</p>
+        </div>
+      </div>
+      <ul class="footer__nav">
+        <li><a href="#services">服务</a></li>
+        <li><a href="#work-photos">照片</a></li>
+        <li><a href="#work-videos">视频</a></li>
+        <li><a href="#steps">流程</a></li>
+        <li><a href="#about">关于</a></li>
+        <li><a href="#booking">预约拍摄</a></li>
+      </ul>
+      <div class="footer__legal">
+        <span>&copy; 2026 梁昌茂 · 微信 OuO1511</span>
       </div>
     </div>
   </div>
+</footer>
 
-  <script src="app.js"></script>
+<script type="module" src="kit/system.js"></script>
+<script type="module" src="kit/motion/motion.js"></script>
+<script type="module" src="kit/layout/layout.js"></script>
 </body>
 </html>

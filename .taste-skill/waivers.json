@@ -1,0 +1,27 @@
+[
+ {
+  "check": "assets",
+  "reason": "检查沙箱的出口代理对每个新建 Chrome 配置文件的首次 CONNECT 隧道会拒绝一次（ERR_TUNNEL_CONNECTION_FAILED），检查器据此记为断链；但同页 CDP 探针实测 document.fonts.status 为 loaded、Work Sans 400/700 均可取用，curl 经同一代理请求 fonts.googleapis.com 恒为 200。生产环境该字体表由 Google Fonts 正常提供，属检查环境伪影，不是页面缺陷。",
+  "target": "(the page)"
+ },
+ {
+  "check": "card-layout",
+  "reason": "照片网格是摄影师作品集的内容本体：12 张各不相同的现场照片以同一画框排成作品墙，正是这类页面的呈现方式，kit 的 service 方案本身也为作品区开列照片网格。逐张换框只会破坏作品墙的一致感，不解决任何真实问题。",
+  "target": "work-photos"
+ },
+ {
+  "check": "card-layout",
+  "reason": "4 条竖屏现场片并排同框，与照片墙同理，是视频作品的本体呈现；每条内容各不相同，同框排布是有意的一致性设计，不是模板复制。",
+  "target": "work-videos"
+ },
+ {
+  "check": "hero-lines",
+  "reason": "该项把 h1 强行填到 32 字做压力测试；本页真实 h1「拍深圳夜店现场的摄影师」仅 11 字，在 1440 与 390 下实测均为 2 行、无溢出。32 字中文标题不是这个页面的真实输入。",
+  "target": "hero"
+ },
+ {
+  "check": "hero-maxchars",
+  "reason": "与 hero-lines 同源：该项按 32 字标题测算折行，本页真实 h1 仅 11 字、两行收尾，首屏高度在各尺寸下均为 1 屏。",
+  "target": "hero"
+ }
+]

@@ -58,3 +58,8 @@
 [2026-03-25 00:00 Asia/Shanghai]
 - 隐藏所有视频播放层里的视频信息文案
 - 不再显示分辨率 / 时长 / 文件大小 / “视频”字样
+
+[2026-12-05 09:48 Asia/Shanghai]
+- 按 tasteskill 2.5.1 规范全站重构（redesign/wangjie 分支）：stone-blueprint 配色 + Work Sans，hero 照片版式、服务 peek 列表、照片作品墙（首图 picture-develops 动效）、视频作品、合作流程、关于、预约表单与 close-photo 页脚
+- 新增 kit/ 设计系统资源与 assets/web/ 网页尺寸图片副本，原图不动
+- 预约表单 action 暂用 mailto:hello@liangchangmao.example 占位，待接入正式接收方式
