@@ -138,6 +138,8 @@ checker 的 assumed 为 PASS；页面 `data-assumed` 为 0。事实仅使用现�
 
 先将本交付文档、截图和原始结果提交推送，核验远端一致后，按 `D:\muse\zcode-letters\LETTER.md` 走 R2 发一封完工信；发送结果另存 `evidence/after/letter-receipt.txt`，再提交同一分支。王姐独立复核前不标为最终验收通过。
 
+发信前与收尾提交后复用 `scripts/verify_remote.ps1`；核对 JSON 留在 `.taste-skill/tmp/remote-before-letter.json` 和 `.taste-skill/tmp/remote-final.json`。这些本地读数按项目既有规则忽略，避免将核对自身制造为新的脏工作树；报告中的完整提交号可直接与 GitHub 分支核对。
+
 还没合并
 
 **正式 gate stdout 原文**

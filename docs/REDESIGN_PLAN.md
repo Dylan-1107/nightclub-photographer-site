@@ -49,3 +49,5 @@ Voice：facts-only 为主，借用 freelancer 的直接口语；第一人称只�
 
 2026-12-05 19:35 Asia/Shanghai 选图清晰度补充（先于实现）：完整一致性复验发现，cover 画框不能只按栏宽选图。网页的使用方式、版式、素材均沿用；syncImageSize(image): void 根据真实画框和原图比例，将 sizes 同步为 max(画框宽, 画框高×原图宽高比)，ResizeObserver 在画框变化时重算，JSON 更新宽高后也调用。这样窄高画框能取得足够像素，390又不必固定下载1280宽。沿用现有网页副本，不生成裁切图，不修改原素材或检查器。验证工具直接解码 currentSrc 对应的独立图片，比较实际文件像素与 cover 所需像素；同时保留原版 perf 与 consistency 的独立结果。
 
+2026-12-05 20:01 Asia/Shanghai 远端核对复用工具（先于实现）：发信前和收尾提交后都要核对同一分支，因此保留 scripts/verify_remote.ps1。用法：pwsh -File scripts/verify_remote.ps1 -OutFile .taste-skill/tmp/remote-final.json。只读检查授权分支、HEAD、origin 对应分支与工作树干净状态；成功才将时间和完整提交号写到项目内指定路径，不输出远端地址或凭据。失败以非零退出，不 push、不修复。OutFile: string → 核对 JSON；默认产物在已忽略的项目临时目录，避免将自身写入动作变成下一次的脏工作树。
+

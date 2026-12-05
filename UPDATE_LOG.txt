@@ -128,3 +128,7 @@
 - 创建docs/DELIVERY.md：收录完整GATE stdout、五档保留768按钮1 FAIL与18 WARN、全部历史FAIL分类和原始证据、两条waiver、截图绝对路径、功能边界、假设与待补清单。独立验收仍由王姐进行。
 - 最后只读核验：39/39照片海报来源哈希一致；25/14登记、103网页副本、13 kit、授权分支0问题。证据evidence/asset-verification.json、evidence/after/integrity.json（19:52）。页面data-assumed为0。待提交推送并核验远端后发送一次R2交卷信。
 
+
+[2026-12-05 20:03 Asia/Shanghai]
+- 将发信前和收尾提交后的远端核对封装为复用工具 scripts/verify_remote.ps1；只读检查授权分支、HEAD与origin对应分支一致及工作树干净，结果写入项目既有忽略目录 .taste-skill/tmp。用法和设计已补入 docs/REDESIGN_PLAN.md、docs/DELIVERY.md。
+- PowerShell语法检查通过；实际远端核验需本批提交推送后执行，成功证据将保存为 .taste-skill/tmp/remote-before-letter.json 与 remote-final.json。页面、原素材、kit、检查器和GATE记录未改，未重复运行正式gate。
