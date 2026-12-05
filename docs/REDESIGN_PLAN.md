@@ -45,3 +45,5 @@ Voice：facts-only 为主，借用 freelancer 的直接口语；第一人称只�
 浏览器功能核验工具用法（先于实现，2026-12-05 08:09 Asia/Shanghai）：node scripts/verify_interactions.mjs；工具提供仅绑定 127.0.0.1 的临时静态服务，依次调用原版 shoot.mjs 开一个无窗口 Chrome。测试页在同源 iframe 打开原站，通过真实 DOM 点击、图片解码、视频解码与播放，验证 JSON 次序、25/14 全量访问、返回焦点、手机导航、复制结果和加载失败重试。测试页 POST 仅包含断言结果，落 evidence/after/interactions.json；不修改站点、kit 或检查器。合成方向键/触摸事件只能证明应用事件处理，实体手机手势、系统剪贴板和微信添加仍由主人复核。
 接口：serveProject(request,response)、runWidth(width)、testFrame(frame)、report(results)，复用规范已有浏览器启动/截图，不新装框架。
 
+2026-12-05 19:23 Asia/Shanghai 剩余性能修复：原版 perf 将图片 naturalWidth 与实际显示宽度比较，超过2.2倍计数；此前服务/联系固定1280宽、十张缩略图固定800宽，390档实际342宽，产生12个oversized。沿用既有400/800/1280网页副本与media-web.json，不重新生成或改原素材；静态img声明对应布局的srcset/sizes，updateGallery仅同步JSON里的候选集，保留栏宽声明。低于首屏的照片lazy/async，查看器继续用1280网页副本。页脚沟通提示定稿为日期、地点两条，COPY同步删除第三条。
+

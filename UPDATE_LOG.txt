@@ -95,3 +95,10 @@
 - 原素材、25/14登记、103网页副本及13个原版kit完整性重验0问题，证据 evidence/after/integrity.json。
 - 按用户会话交接指令保存六节交接文档 .magpie/handoffs/handoff-20261205-083732.md；本批提交推送授权分支后停手。完工信尚未发送，任务未交卷；剩余验收、真实FAIL与待处理事项已写清。
 
+[2026-12-05 19:24 Asia/Shanghai]
+- 接续剩余工作，已先读交接文档和工作树；沿用现有重构及发牌，不重做页面。
+- 定位390 oversized：原版perf用naturalWidth > max(300,实际宽度×2.2)判定；服务/联系固定1280宽和十张固定800宽缩略图均超过手机342栏宽。给现有网页副本补齐srcset/sizes，JSON更新同步候选集，低于首屏图片lazy/async；原素材与kit检查器未改。
+- 同步COPY删除已从页面移除的第三条页脚提示。页面/文案copy-lint均0 FAIL / 0 WARN，证据 evidence/after/copy-resumed.txt、copy-draft-resumed.txt。
+- 原版perf同法复验：SUMMARY index.html: 0 FAIL, 0 WARN  -> PASS；390总传输699.2降为371.7KiB，1440为651.8KiB，oversized两档均0，证据 evidence/after/perf-resumed.txt/json；原始失败保留perf.txt/json。
+- 原素材39/39哈希一致，25照片/14视频、103副本、13原版kit完整性0问题。五档一致性、截图亲看、功能与正式GATE继续执行，尚未交卷。
+

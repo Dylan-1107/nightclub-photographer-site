@@ -32,6 +32,8 @@ function updateGallery(kind, indices) {
     link.dataset.viewIndex = String(index);
     link.href = kind === 'photo' ? imageVariant(item.web, 1280).file : item.file;
     link.setAttribute('aria-label', `${kind === 'photo' ? '查看照片' : '播放视频'} ${index + 1}`);
+    // sizes 由静态布局声明；更新 JSON 素材时保留各尺寸副本供浏览器按栏宽选取。
+    image.srcset = item.web.variants.map(candidate => `${candidate.file} ${candidate.width}w`).join(', ');
     image.src = variant.file;
     image.width = variant.width;
     image.height = variant.height;
