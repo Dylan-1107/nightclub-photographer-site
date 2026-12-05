@@ -89,3 +89,9 @@
 - 新增原素材/kit/分支完整性检查 scripts/verify_integrity.py：103 副本、13 kit 文件、0 问题；原照片/海报哈希核验 39/39 不变。
 - 中文字体显式接入设备中文无衬线字体；中文 45 字压力测试的两个误报逐项公开豁免，.taste-skill/waivers.json，最终 gate 尚未执行。
 
+[2026-12-05 08:37 Asia/Shanghai]
+- 保存视频画面滑动与原生控件区区分、页脚精简、五档最终截图及 share.jpg；功能工具同法重跑为1440：8 PASS / 0 FAIL，390：9 PASS / 0 FAIL，证据 evidence/after/interactions.json。
+- 原版perf返回 SUMMARY index.html: 1 FAIL, 2 WARN  -> FAIL；390有12张图片超过natural > 2.2x shown阈值，尚未定位修复，原文 evidence/after/perf.txt。正式GATE尚未跑，不报通过。
+- 原素材、25/14登记、103网页副本及13个原版kit完整性重验0问题，证据 evidence/after/integrity.json。
+- 按用户会话交接指令保存六节交接文档 .magpie/handoffs/handoff-20261205-083732.md；本批提交推送授权分支后停手。完工信尚未发送，任务未交卷；剩余验收、真实FAIL与待处理事项已写清。
+

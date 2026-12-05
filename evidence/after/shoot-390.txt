@@ -1,0 +1,2 @@
+saved evidence/after/390.png (390x6752, 8 screens)
+tiles mobile: 6 sections, 8 screens, navH 56, tiles 8; heights 1 1 2 2 1 1

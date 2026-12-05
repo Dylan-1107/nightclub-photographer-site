@@ -1,0 +1,2 @@
+saved evidence/after/1440.png (1440x5400, 6 screens)
+tiles desktop: 6 sections, 6 screens, navH 72, tiles 6; heights 1 1 1 1 1 1

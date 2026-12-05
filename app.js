@@ -58,6 +58,7 @@ async function loadPortfolio() {
 }
 
 function stopMedia() {
+  touchOrigin = null;
   const video = stage.querySelector('video');
   if (video) {
     video.pause();
@@ -142,7 +143,11 @@ viewer.addEventListener('keydown', event => {
   if (step) { event.preventDefault(); showAdjacentMedia(step); }
 });
 stage.addEventListener('touchstart', event => {
-  if (event.target.matches('video, button')) return;
+  touchOrigin = null;
+  if (event.target.closest('button')) return;
+  // 视频画面继续支持原有上下左右切换；底部原生进度与音量控制区域不触发切片。
+  const video = event.target.closest('video');
+  if (video && event.changedTouches[0].clientY >= video.getBoundingClientRect().bottom - 64) return;
   touchOrigin = { x: event.changedTouches[0].clientX, y: event.changedTouches[0].clientY };
 }, { passive: true });
 stage.addEventListener('touchend', event => {

@@ -92,6 +92,26 @@ try {
     doc().querySelector('#closeViewer').click();
     return '事件处理通过；实体手机手势仍需复核';
   });
+  await test('视频画面手势与原生控制区', async () => {
+    doc().querySelector('[data-view-kind="video"][data-view-index="0"]').click();
+    await until(() => doc().querySelector('#viewerStage video')?.readyState >= 2, '视频手势前解码');
+    const swipeVideo = (nearControls) => {
+      const video = doc().querySelector('#viewerStage video');
+      const box = video.getBoundingClientRect();
+      const y = nearControls ? box.bottom - 20 : box.top + Math.min(100, box.height / 3);
+      for (const [type, x] of [['touchstart', box.left + 250], ['touchend', box.left + 70]]) {
+        const event = new (win().Event)(type, { bubbles: true });
+        Object.defineProperty(event, 'changedTouches', { value: [{ clientX: x, clientY: y }] });
+        video.dispatchEvent(event);
+      }
+    };
+    swipeVideo(true);
+    assert(doc().querySelector('#viewerCount').textContent.includes('1 / 14'), '原生控制区误触发切换');
+    swipeVideo(false);
+    assert(doc().querySelector('#viewerCount').textContent.includes('2 / 14'), '视频画面手势没有切换');
+    doc().querySelector('#closeViewer').click();
+    return '画面切下一条；底部控制区保留；实体手机手势仍需复核';
+  });
   await test('14 条视频解码、首条真实播放与停止', async () => {
     doc().querySelector('[data-view-kind="video"][data-view-index="0"]').click();
     for (let index = 0; index < videos.length; index++) {

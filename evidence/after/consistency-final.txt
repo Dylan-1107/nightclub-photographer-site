@@ -1,0 +1,122 @@
+consistency  D:\muse\Orca\nightclub-photographer-site\codex-redesign\index.html
+
+1440x900  7 screens  0 FAIL  6 WARN
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       animates in when scrolled into view (shrinks from 1.06, unblurs) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1440-03-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN copy-headline   h1#hero-h  "夜店摄影师 梁昌茂"
+       "夜店摄影师 梁昌茂": no category known to check it against (pass --category, or write the <title> as "Name: what it is for whom")  [1440-01-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN copy-headline   h1#hero-h  "夜店摄影师 梁昌茂"
+       the h1 has 0 words (2 to 8 read at a glance)  [1440-02-copy-headline.jpg]
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  WARN photo-set       div.gallery-group.group:nth-of-type(2) > div.work-grid.fill > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "media-23-800.webp"
+       9 photographs in more than one look: lightness from 0.19 to 0.63; saturation from 0.17 to 0.88; warm and cool photographs mixed (b* -18 to +27); the odd one out is media-23-800.webp  [1440-04-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN skip-link       header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1)  "跳到正文"
+       the first Tab stop is "跳到正文", not a skip link: a keyboard user tabs through the whole nav on every visit
+       fix: add the starter's skip link as the header's first child: <a class="skip-link" href="#top">Skip to content</a>
+  WARN action-repeat   header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "联系摄影师"
+       "联系摄影师" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1440-05-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+1024x768  7 screens  0 FAIL  3 WARN
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       animates in when scrolled into view (shrinks from 1.06, unblurs) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [1024-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div.gallery-group.group:nth-of-type(2) > div.work-grid.fill > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "media-23-800.webp"
+       9 photographs in more than one look: lightness from 0.19 to 0.60; saturation from 0.21 to 0.87; warm and cool photographs mixed (b* -19 to +27); the odd one out is media-23-800.webp  [1024-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN action-repeat   header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary  "联系摄影师"
+       "联系摄影师" shows 2 times on the first screen at 1024px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it  [1024-03-action-repeat.jpg]
+       fix: show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once
+
+820x1180  7 screens  0 FAIL  3 WARN
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [820-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div.gallery-group.group:nth-of-type(2) > div.work-grid.fill > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "media-23-800.webp"
+       10 photographs in more than one look: lightness from 0.20 to 0.60; saturation from 0.27 to 0.87; warm and cool photographs mixed (b* -22 to +24); the odd one out is media-23-800.webp  [820-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  WARN empty-area      footer.footer.closing  "拍摄合作"
+       43% of the section is empty: 320px of empty rows between its content, 11% beside content that covers under half the container, in its 988px of rows (WARN over 35%, FAIL over 50%)  [820-03-empty-area.jpg]
+       fix: fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)
+
+768x1024  7 screens  1 FAIL  2 WARN
+  FAIL button-styles   footer.footer.closing > div.wrap > div.closing__cta.close--type > a.btn.btn--primary  "联系摄影师"
+       one button style (soft, fill #256f82) in 2 heights: 44, 64px ("联系摄影师" 64px, "联系摄影师" 44px)  [768-03-button-styles.jpg]
+       fix: one primary and one secondary button: one shape, one height per size, one label size
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [768-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div.gallery-group.group:nth-of-type(2) > div.work-grid.fill > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "media-23-800.webp"
+       10 photographs in more than one look: lightness from 0.21 to 0.58; saturation from 0.25 to 0.87; warm and cool photographs mixed (b* -22 to +24); the odd one out is media-23-800.webp  [768-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+
+390x844  10 screens  1 FAIL  2 WARN
+  WARN scroll-reveal   section#services > div.wrap.grid > figure.develop.span-6
+       starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)  [390-01-scroll-reveal.jpg]
+       fix: show it at rest: no fade, rise or unmask when it is scrolled into view
+  WARN photo-set       div.gallery-group.group:nth-of-type(2) > div.work-grid.fill > a.frame.frame--photo:nth-of-type(3) > img.frame__img  "media-23-800.webp"
+       10 photographs in more than one look: lightness from 0.20 to 0.55; saturation from 0.21 to 0.92; warm and cool photographs mixed (b* -19 to +27); the odd one out is media-23-800.webp  [390-02-photo-set.jpg]
+       fix: grade the photographs to one look (light, colour, warmth), or replace the odd one out
+  FAIL section-height  footer.footer.closing  "拍摄合作 活动日期想在哪天拍活动地点准备在哪里拍拍摄内容照片或视频 联系摄影师 "
+       the section is 876px tall (1 screens), 32px over one screen (844px): every section after the hero is one screen or two, 2px either way (SR-2)  [390-rhythm-01-section-height.jpg]
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+
+first screen at 1280, 1152, 896  0 FAIL  0 WARN
+
+the page at 320x640, walked for what runs past the screen's edge  0 FAIL
+
+checks
+  PASS assets                 PASS shader-lint            PASS gl-fallback            
+  PASS empty-visual           PASS hero-fill              PASS flush                  
+  PASS placeholder            PASS sample-label           PASS caption                
+  PASS credit-wall            PASS nav                    PASS nav-covers             
+  PASS spill                  PASS off-viewport           PASS fold-card              
+  PASS hover-spill            PASS overlap-text           PASS collide                
+  PASS tap-size               PASS row-gap                PASS cut-text               
+  PASS fold-cut               PASS marquee                PASS scroll-linked          
+  WARN scroll-reveal          PASS pinned                 PASS loop-pause             
+  PASS reduced-motion         PASS hidden-content         PASS webgl                  
+  PASS no-visual              PASS text-only              PASS card-visual            
+  PASS hidden-visual          PASS card-family            PASS card-layout            
+  PASS nesting                PASS effect-repeat          PASS ui-fit                 
+  PASS ui-centre              PASS dark-ground            FAIL button-styles          
+  PASS button-shape           PASS same-action            PASS button-picture         
+  PASS cta                    PASS pricing-tiers          WARN copy-headline          
+  PASS copy-fact              PASS copy-headings          PASS copy-buttons           
+  PASS copy-actions           PASS heading-scale          PASS stagger                
+  PASS top-stagger            PASS off-grid               PASS col-edge               
+  PASS right-edge             PASS centre-axis            PASS tilt                   
+  PASS contrast               PASS text-contrast          PASS body-size              
+  PASS busy-ground            PASS section-gaps           PASS proximity              
+  PASS hole                   PASS links                  PASS forms                  
+  PASS photo-upscale          WARN photo-set              PASS photo-credit           
+  PASS nav-family             PASS nav-labels             PASS link-styles            
+  PASS heading-align          PASS label-centre           PASS fake-button            
+  PASS stranded-action        PASS orphan                 PASS unit-break             
+  PASS tab-wrap               PASS effects-fit            PASS fade-cut               
+  PASS photo-weight           PASS copy-length            PASS nav-current            
+  PASS progress-bar           PASS photo-repeat           PASS button-contrast        
+  PASS photo-print            PASS grounds                PASS split-align            
+  PASS fact-agree             PASS fold-action            PASS action-count           
+  PASS one-screen             PASS hover                  PASS hover-move             
+  PASS product-shown          PASS same-object            PASS font-load              
+  PASS visual-caption         PASS visual-empty           PASS effect-kind            
+  PASS hero-enter             PASS moment-none            PASS street-number          
+  PASS postcode               PASS coordinates            PASS company-number         
+  PASS phone-number           PASS hero-screen            FAIL section-height         
+  PASS section-air            PASS one-section            PASS one-heading            
+  PASS container-edges        PASS row-lines              PASS split-pair             
+  PASS motion-layer           PASS count-text             PASS loop-cycle             
+  PASS section-tile           WARN empty-area             PASS a11y-name              
+  PASS img-alt                PASS field-label            PASS heading-order          
+  PASS tabindex               PASS focus-ring             PASS focus-visible          
+  PASS focus-hidden           WARN skip-link              PASS menu-toggle            
+  PASS lang                   PASS page-meta              PASS share-meta             
+  WARN action-repeat          PASS map-link               PASS open-now               
+  PASS assumed                PASS run-on                 PASS form-fields            
+  PASS form-send              
+
+total  2 FAIL  16 WARN  (crops and report.json in D:\muse\Orca\nightclub-photographer-site\codex-redesign\.taste-skill\consistency-final)
