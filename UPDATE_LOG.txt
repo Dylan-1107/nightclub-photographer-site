@@ -115,3 +115,10 @@
 - 保留768按钮button-styles原文FAIL：原版close-type半列按钮336×64，检查器大按钮识别要求宽至少360，误计为44/64两风格；未改kit、检查器或追加waiver。正式gate只测1440/390，最终报告必须区分。
 - 新增390慢网empty-visual WARN：1.6Mbit/s下菜单直跳联系段后1秒照片未绘出，文件35KB。保留该真实慢网边界，不报全场景无空白。其余WARN和正式gate结果将在DELIVERY逐项公开。
 
+
+[2026-12-05 19:49 Asia/Shanghai]
+- 原版layout五档含45字压力测试已复跑，原文evidence/after/layout-resumed.txt；真实标题五档2行、真实段落均整屏。仍有hero-lines（1440/390）和hero-maxchars（390）压力测试发现，沿用原有两条精确waiver，未关stress。
+- 用原版shoot重新生成1440/1024/820/768/390整图及1440/390分段，证据evidence/after与evidence/layout-resumed；share.jpg更新为本次1440首屏。
+- 已亲看新的1024/768首屏与服务、照片、视频、联系分段及整图，390八个tile逐张查看，1440/820整图和1440服务/页脚分段已查看：文字未溢出遮挡，图片均绘出，海报contain完整保留；平板三列照片沿用现有裁切。慢网WARN与768按钮FAIL继续公开。
+- 接下来运行第一次正式gate；build.json预算3轮，尚未用轮，不重置。
+
